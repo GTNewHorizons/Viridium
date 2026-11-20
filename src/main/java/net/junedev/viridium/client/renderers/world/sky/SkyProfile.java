@@ -4,19 +4,19 @@ import static net.junedev.viridium.client.renderers.utils.RenderingUtils.lerp;
 
 public class SkyProfile {
 
-    public float baseR = 0.25F, baseG = 0.5F, baseB = 1.0F;
+    public float baseR = 0.66071427F, baseG = 0.8630952F, baseB = 1.0F;
 
-    public float mieG = 0.78F;
-    public float haloR = 0.15F, haloG = 0.12F, haloB = 0.08F;
+    public float mieG = 0.7307143F;
+    public float haloR = 0.5F, haloG = 0.0F, haloB = 1.0F;
 
     public float sunsetR = 1.0F, sunsetG = 0.4F, sunsetB = 0.1F;
     public float sunsetWidth = 4.0F;
 
-    public float dayBias = 0.3F;
-    public float horizonBase = 0.8F;
+    public float dayBias = 0.0F;
+    public float horizonBase = 1.0F;
     public float rainDarkening = 0.7F;
-    public float rayleighScale = 0.75F;
-    public float horizonSlope = 1.0F;
+    public float rayleighScale = 0.5119048F;
+    public float horizonSlope = 4.0F;
 
     public SkyProfile() {}
 
