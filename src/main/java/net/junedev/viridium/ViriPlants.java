@@ -94,11 +94,7 @@ public final class ViriPlants {
     // ===== Tall Plants =====
     public static final PlantType<Block> AGAVE_AMERICANA_LEAVES = tallPlant("agave_americana_leaves", 2, 30, 1);
     public static final PlantType<Block> WELWITSCHIA_LEAF = tallPlant("welwitschia_leaf", 3, 19, 22);
-    public static final PlantType<Block> CORPSE_FLOWER_INFLORESCENCE = tallPlant(
-        "corpse_flower_inflorescence",
-        2,
-        24,
-        4);
+    public static final PlantType<Block> CORPSE_FLOWER_INFLORESCENCE = tallPlant("corpse_flower_inflorescence", 2, 24, 4);
     public static final PlantType<Block> CORPSE_FLOWER_LEAF = tallPlant("corpse_flower_leaf", 2, 21, 6);
     public static final PlantType<Block> HEMP_LEAF = tallPlant("hemp_leaf", 2, 21, 5);
     public static final PlantType<Block> MONSTERA_LEAF_LARGE = tallPlant("monstera_leaf_large", 2, 13, 9);
