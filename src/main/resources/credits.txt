@@ -8,6 +8,7 @@ Programmers:
 Artists:
     AnarchicRaconteur
     ChoniclerVI
+    ElPasteltoGrunon
     Embri
     EmeraldsEmerald
     Flamey
@@ -17,6 +18,7 @@ Artists:
     June | june_username
     Juniper | seventh-june
     MDiyo (Natura)
+    Mental
     Onion
     Terra
     PiperPaperRose
