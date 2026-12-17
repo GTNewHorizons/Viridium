@@ -52,7 +52,7 @@ public enum SaplingLayout {
             for (Offset offset : offsets) {
                 int x1 = originX + offset.x();
                 int z1 = originZ + offset.z();
-                if (!world.blockExists(x1, y, z1) && world.getBlock(x1, y, z1) == sapling) {
+                if (!world.blockExists(x1, y, z1) || world.getBlock(x1, y, z1) != sapling) {
                     matches = false;
                     break;
                 }
