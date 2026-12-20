@@ -11,8 +11,8 @@ Forest subregions are one of the most common types of terrain within ecoregions.
 	- **Palm Forests** are found in the Amazon and Caribbean, and the dominant family is Arecaceae.
 
 ## Wetlands
-
 - **Peatlands:** Sphagnum-dominated peatlands become the dominant wetland in all superhumid tropical and boreal wetlands, 70% of wetlands in wet-humid tropical and boreal wetlands, and 50% of wet+ subtropical, temperate, and subarctic wetlands.
+- **Vernal Pools:** 
 
 ## Open Areas 
 - **Grasslands:** Low-Biodiversity, Medium-Desity areas dominated by often one or two short Poaceae species. Trees grow intermittently, and flowers may intersect changes in elevation or terrain.
