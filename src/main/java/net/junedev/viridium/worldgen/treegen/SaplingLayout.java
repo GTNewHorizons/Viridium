@@ -1,20 +1,26 @@
 package net.junedev.viridium.worldgen.treegen;
 
+import net.minecraft.block.Block;
+import net.minecraft.world.World;
+
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.List;
 
-import net.minecraft.block.Block;
-import net.minecraft.world.World;
-
 public enum SaplingLayout {
 
+    // spotless:off
     SINGLE(new Offset(0, 0)),
-    TWO_BY_TWO(new Offset(0, 0), new Offset(1, 0), new Offset(0, 1), new Offset(1, 1)),
-    FOUR_BY_FOUR_PLUS(new Offset(0, -1), new Offset(1, -1), new Offset(-1, 0), new Offset(0, 0), new Offset(1, 0),
-        new Offset(2, 0), new Offset(-1, 1), new Offset(0, 1), new Offset(1, 1), new Offset(2, 1), new Offset(0, 2),
-        new Offset(1, 2));
+    TWO_BY_TWO(
+        new Offset(0, 0), new Offset(0, 1),
+        new Offset(1, 0), new Offset(1, 1)),
+    FOUR_BY_FOUR_PLUS(
+        new Offset(0, 1), new Offset(0, 2),
+        new Offset(1, 0), new Offset(1, 1), new Offset(1, 2), new Offset(1, 3),
+        new Offset(2, 0), new Offset(2, 1), new Offset(2, 2), new Offset(2, 3),
+        new Offset(3, 1), new Offset(3, 2));
+    // spotless:on
 
     SaplingLayout(Offset... offsets) {
         this.offsets = Collections.unmodifiableList(Arrays.asList(offsets));

@@ -1,20 +1,14 @@
 package net.junedev.viridium.worldgen.treegen;
 
-import java.util.Iterator;
-import java.util.LinkedList;
-import java.util.Queue;
-import java.util.Random;
-
-import net.junedev.viridium.blocks.sets.WoodBlockSet;
-import net.junedev.viridium.blocks.sets.small_tree.SmallTreeBlockSet;
+import net.junedev.viridium.blocks.sets.TreeBlockSet;
 import net.minecraft.block.Block;
 import net.minecraft.world.World;
 
-// Thank you ExtrabiomesXL for being CC
-public class SmallDeciduousTreeGen extends SmallTreeWorldGenBase {
+import java.util.*;
 
-    public Block leafBlock;
-    public Block trunkBlock;
+// Thank you ExtrabiomesXL for being CC
+public class DeciduousTreeGen extends TreeWorldgenBase {
+
     public int baseTrunkHeight; // Original default: 8
     public int trunkHeightVariance; // Original default: 4
     public double trunkHeightPercent; // Original default: 0.30D
@@ -23,32 +17,17 @@ public class SmallDeciduousTreeGen extends SmallTreeWorldGenBase {
     public int leafCanopyWidth; // Original default: 8
     public int leafCanopyWidthVariance; // Original default: 6
 
-    public SmallDeciduousTreeGen(boolean par1, WoodBlockSet blockSet, int baseTrunkHeight, int trunkHeightVariance,
-        double trunkHeightPercent, int baseBranchCount, int maxExtraBranches, int leafCanopyWidth,
-        int leafCanopyWidthVariance) {
-        this(
-            par1,
-            blockSet,
-            "yellow",
-            baseTrunkHeight,
-            trunkHeightVariance,
-            trunkHeightPercent,
-            baseBranchCount,
-            maxExtraBranches,
-            leafCanopyWidth,
-            leafCanopyWidthVariance);
+    public DeciduousTreeGen(boolean par1, TreeBlockSet blockSet, int baseTrunkHeight,
+                            int trunkHeightVariance, double trunkHeightPercent, int baseBranchCount, int maxExtraBranches,
+                            int leafCanopyWidth, int leafCanopyWidthVariance) {
+        this(par1, blockSet, SaplingLayout.SINGLE, baseTrunkHeight, trunkHeightVariance, trunkHeightPercent,
+            baseBranchCount, maxExtraBranches, leafCanopyWidth, leafCanopyWidthVariance);
     }
 
-    public SmallDeciduousTreeGen(boolean par1, WoodBlockSet blockSet, String leafVariant, int baseTrunkHeight,
-        int trunkHeightVariance, double trunkHeightPercent, int baseBranchCount, int maxExtraBranches,
-        int leafCanopyWidth, int leafCanopyWidthVariance) {
-        super(par1);
-
-        if (!(blockSet instanceof SmallTreeBlockSet smallTreeBlockSet))
-            throw new IllegalArgumentException("Tree generation requires a tree block set");
-
-        this.leafBlock = smallTreeBlockSet.leaves;
-        this.trunkBlock = smallTreeBlockSet.log;
+    public DeciduousTreeGen(boolean par1, TreeBlockSet blockSet, SaplingLayout saplingLayout, int baseTrunkHeight,
+                            int trunkHeightVariance, double trunkHeightPercent, int baseBranchCount, int maxExtraBranches,
+                            int leafCanopyWidth, int leafCanopyWidthVariance) {
+        super(par1, blockSet, saplingLayout);
 
         this.baseTrunkHeight = baseTrunkHeight; // The base height for trees
         this.trunkHeightVariance = trunkHeightVariance; // The max extra height that a tree (via main trunk) can have
@@ -67,72 +46,29 @@ public class SmallDeciduousTreeGen extends SmallTreeWorldGenBase {
         // Store the seed
         lastSeed = rand.nextLong();
 
+        final int height = rand.nextInt(this.trunkHeightVariance) + this.baseTrunkHeight;
+        final double radius = (this.leafCanopyWidth + rand.nextInt(this.leafCanopyWidthVariance)) / 2.0D;
+        final int trunkPercent = (int) (height * this.trunkHeightPercent);
+
         // Make sure the tree can generate
-        if (!checkTree(world, new Random(lastSeed), x, y, z)) return false;
+        if (!checkTree(world, new Random(lastSeed), x, y, z, height, radius)) return false;
 
-        return generateTree(world, new Random(lastSeed), x, y, z);
+        return generateTree(world, new Random(lastSeed), x, y, z, height, radius, trunkPercent);
     }
 
-    static int last = 0;
-
-    protected boolean checkTree(World world, Random rand, int x, int y, int z) {
-        final int height = rand.nextInt(this.trunkHeightVariance) + this.baseTrunkHeight;
-        final double radius = (this.leafCanopyWidth + rand.nextInt(this.leafCanopyWidthVariance)) / 2.0D;
-        final int chunkCheck = (int) Math.ceil(radius) + 5;
+    @Override
+    boolean checkTreeShape(World world, Random rand, int x, int y, int z, int height, double radius) {
         final int trunkPercent = (int) (height * this.trunkHeightPercent);
-
-        // Make sure that a tree can grow on the soil
-        if (!hasValidSoil(world, x, y, z, SaplingLayout.SINGLE)) return false;
-
-        // make sure that we have room to grow the tree
-        if (y >= 256 - height - 4) return false;
-
-        // Make sure that the tree can fit in the world
-        if (y < 1 || y + height + 4 > 256) return false;
-
-        // Make sure that all the needed chunks are loaded
-        if (!world.checkChunksExist(
-            x - chunkCheck,
-            y - chunkCheck,
-            z - chunkCheck,
-            x + chunkCheck,
-            y + chunkCheck,
-            z + chunkCheck)) return false;
-
         // Draw the main trunk
-        if (!check1x1Trunk(x, y, z, trunkPercent, this.trunkBlock, world)) return false;
+        if (!check1x1Trunk(x, y, z, trunkPercent, blockSet.log, world)) return false;
         // Generate the branches
-        if (!checkBranches(world, rand, x, y + trunkPercent, z, height - trunkPercent - 2, radius)) return false;
-
-        return true;
+        return checkBranches(world, rand, x, y + trunkPercent, z, height - trunkPercent - 2, radius);
     }
 
-    protected boolean generateTree(World world, Random rand, int x, int y, int z) {
-        final int height = rand.nextInt(this.trunkHeightVariance) + this.baseTrunkHeight;
-        final double radius = (this.leafCanopyWidth + rand.nextInt(this.leafCanopyWidthVariance)) / 2.0D;
-        final int chunkCheck = (int) Math.ceil(radius) + 1;
-        final int trunkPercent = (int) (height * this.trunkHeightPercent);
-
-        // Make sure that a tree can grow on the soil
-        if (!hasValidSoil(world, x, y, z, SaplingLayout.SINGLE)) return false;
-
-        // make sure that we have room to grow the tree
-        if (y >= 256 - height - 4) return false;
-
-        // Make sure that the tree can fit in the world
-        if (y < 1 || y + height + 4 > 256) return false;
-
-        // Make sure that all the needed chunks are loaded
-        if (!world.checkChunksExist(
-            x - chunkCheck,
-            y - chunkCheck,
-            z - chunkCheck,
-            x + chunkCheck,
-            y + chunkCheck,
-            z + chunkCheck)) return false;
-
+    protected boolean generateTree(World world, Random rand, int x, int y, int z, int height, double radius,
+                                   int trunkPercent) {
         // Draw the main trunk
-        if (place1x1Trunk(x, y, z, trunkPercent, this.trunkBlock, world)) {
+        if (place1x1Trunk(x, y, z, trunkPercent, blockSet.log, world)) {
             // Generate the branches
             generateBranches(world, rand, x, y + trunkPercent, z, height - trunkPercent - 2, radius);
 
@@ -142,41 +78,45 @@ public class SmallDeciduousTreeGen extends SmallTreeWorldGenBase {
         return false;
     }
 
+    public int[] calculateBranch(Random rand, int x, int y, int z, int height, double radius, double curAngle,
+                                 double[] average) {
+        // Get the branch radius and height
+        double angle = (rand.nextInt(50) + 35) / 90.0D;
+        double thisHeight = (height + 1) * Math.sin(angle) / 1.3;
+        double thisRadius = radius * Math.cos(angle);
+
+        int x1 = (int) ((thisRadius) * Math.cos(curAngle));
+        int z1 = (int) ((thisRadius) * Math.sin(curAngle));
+
+        // Add the average count
+        average[0] += x1;
+        average[1] += thisHeight;
+        average[2] += z1;
+
+        return new int[] { x1 + x, (int) thisHeight + y, z1 + z };
+    }
+
     public boolean checkBranches(World world, Random rand, int x, int y, int z, int height, double radius) {
         int branchCount = this.baseBranchCount + rand.nextInt(this.maxExtraBranches);
         double curAngle = 0.0D;
 
         double[] average = { 0, 0, 0 };
         int[] start = { x, y, z };
-        Queue<int[]> branches = new LinkedList<int[]>();
+        Queue<int[]> branches = new LinkedList<>();
 
         // Generate the branches
         for (int i = 0; i < branchCount; i++) {
-            // Get the branch radius and height
-            double angle = (rand.nextInt(50) + 35) / 90.0D;
-            double thisHeight = (height + 1) * Math.sin(angle) / 1.3;
-            double thisRadius = radius * Math.cos(angle);
-
             // Get the branch rotation
-            curAngle += (rand.nextInt(360 / branchCount) + (360 / branchCount)) / 90.0D;// + (360.0D/branchCount) /
-                                                                                        // 180.0D ;
-
-            int x1 = (int) ((thisRadius) * Math.cos(curAngle));
-            int z1 = (int) ((thisRadius) * Math.sin(curAngle));
-
-            // Add the average count
-            average[0] += x1;
-            average[1] += thisHeight;
-            average[2] += z1;
+            curAngle += (rand.nextInt(360 / branchCount) + (360 / branchCount)) / 90.0D;// + (360.0D/branchCount) / 180.0D;
 
             // Add to the branch list
-            int[] node = new int[] { x1 + x, (int) thisHeight + y, z1 + z };
+            int[] node = calculateBranch(rand, x, y, z, height, radius, curAngle, average);
 
             // Add the branch end for leaf generation
             branches.add(node);
 
             // Generate the branch
-            if (!checkBlockLine(start, node, this.trunkBlock, world)) return false;
+            if (!checkBlockLine(start, node, blockSet.log, world)) return false;
         }
 
         // Place the branch tips
@@ -192,10 +132,7 @@ public class SmallDeciduousTreeGen extends SmallTreeWorldGenBase {
         average[2] /= branchCount;
 
         // Generate the canopy
-        if (!checkCanopy(world, average[0] + x, y, average[2] + z, radius, height)) return false;
-
-        return true;
-
+        return checkCanopy(world, average[0] + x, y, average[2] + z, radius, height);
     }
 
     public void generateBranches(World world, Random rand, int x, int y, int z, int height, double radius) {
@@ -204,42 +141,28 @@ public class SmallDeciduousTreeGen extends SmallTreeWorldGenBase {
 
         double[] average = { 0, 0, 0 };
         int[] start = { x, y, z };
-        Queue<int[]> branches = new LinkedList<int[]>();
+        Queue<int[]> branches = new LinkedList<>();
 
         // Generate the branches
         for (int i = 0; i < branchCount; i++) {
-            // Get the branch radius and height
-            double angle = (rand.nextInt(50) + 35) / 90.0D;
-            double thisHeight = (height + 1) * Math.sin(angle) / 1.3;
-            double thisRadius = radius * Math.cos(angle);
-
             // Get the branch rotation
-            curAngle += (rand.nextInt(360 / branchCount) + (360 / branchCount)) / 90.0D;// + (360.0D/branchCount) /
-                                                                                        // 180.0D ;
-
-            int x1 = (int) ((thisRadius) * Math.cos(curAngle));
-            int z1 = (int) ((thisRadius) * Math.sin(curAngle));
-
-            // Add the average count
-            average[0] += x1;
-            average[1] += thisHeight;
-            average[2] += z1;
+            curAngle += (rand.nextInt(360 / branchCount) + (360 / branchCount)) / 90.0D;// + (360.0D/branchCount) / 180.0D;
 
             // Add to the branch list
-            int[] node = new int[] { x1 + x, (int) thisHeight + y, z1 + z };
+            int[] node = calculateBranch(rand, x, y, z, height, radius, curAngle, average);
 
             // Add the branch end for leaf generation
             branches.add(node);
 
             // Generate the branch
-            placeBlockLine(start, node, this.trunkBlock, world);
+            placeBlockLine(start, node, blockSet.log, world);
         }
 
         // Place the branch tips
         Iterator<int[]> itt = branches.iterator();
         while (itt.hasNext()) {
             int[] cluster = itt.next();
-            generateLeafCluster(world, cluster[0], cluster[1], cluster[2], 2, 1, this.leafBlock);
+            generateLeafCluster(world, cluster[0], cluster[1], cluster[2], 2, 1, blockSet.leaves);
         }
 
         // Calculate the center position
@@ -248,12 +171,11 @@ public class SmallDeciduousTreeGen extends SmallTreeWorldGenBase {
         average[2] /= branchCount;
 
         // Generate the canopy
-        // generateCanopy(world, rand, average[0] + x, y, average[2] + z, radius, height, this.leafBlock);
-        generateCanopy(world, rand, x, y, z, radius, height, this.leafBlock);
+        // generateCanopy(world, rand, average[0] + x, y, average[2] + z, radius, height, blockSet.leaves);
+        generateCanopy(world, rand, x, y, z, radius, height, blockSet.leaves);
 
         // Generate the center cone
-        generateVerticalCone(world, x, y, z, height - 1, .75, 2, this.leafBlock);
-
+        generateVerticalCone(world, x, y, z, height - 1, .75, 2, blockSet.leaves);
     }
 
     public void checkBranches2x2(World world, Random rand, int x, int y, int z, int height, double radius,
@@ -306,7 +228,7 @@ public class SmallDeciduousTreeGen extends SmallTreeWorldGenBase {
             }
 
             // Check the branch
-            checkBlockLine(start, end, this.trunkBlock, world);
+            checkBlockLine(start, end, blockSet.log, world);
 
             int x1 = (int) ((thisRadius) * Math.cos(curAngle));
             int z1 = (int) ((thisRadius) * Math.sin(curAngle));
@@ -389,7 +311,7 @@ public class SmallDeciduousTreeGen extends SmallTreeWorldGenBase {
             }
 
             // Place the branch
-            placeBlockLine(start, end, this.trunkBlock, world);
+            placeBlockLine(start, end, blockSet.log, world);
 
             int[] node = new int[] { end[0], end[1], end[2] };
 
@@ -401,7 +323,7 @@ public class SmallDeciduousTreeGen extends SmallTreeWorldGenBase {
         Iterator<int[]> itt = branches.iterator();
         while (itt.hasNext()) {
             int[] cluster = itt.next();
-            generateLeafCluster(world, cluster[0], cluster[1], cluster[2], 2, 1, this.leafBlock);
+            generateLeafCluster(world, cluster[0], cluster[1], cluster[2], 2, 1, blockSet.leaves);
         }
 
         // Calculate the center position
@@ -410,11 +332,11 @@ public class SmallDeciduousTreeGen extends SmallTreeWorldGenBase {
         average[2] /= branchCount;
 
         // Generate the canopy
-        // generateCanopy(world, rand, average[0] + x, y, average[2] + z, radius, height, this.leafBlock);
-        generateCanopy(world, rand, x, y, z, radius, height, this.leafBlock);
+        // generateCanopy(world, rand, average[0] + x, y, average[2] + z, radius, height, blockSet.leaves);
+        generateCanopy(world, rand, x, y, z, radius, height, blockSet.leaves);
 
         // Generate the center cone
-        generateVerticalCone(world, x, y, z, height - 1, .75, 2, this.leafBlock);
+        generateVerticalCone(world, x, y, z, height - 1, .75, 2, blockSet.leaves);
 
     }
 

@@ -1,23 +1,53 @@
 package net.junedev.viridium.worldgen.treegen;
 
-import java.util.EnumSet;
-
+import net.junedev.viridium.blocks.sets.TreeBlockSet;
 import net.junedev.viridium.worldgen.SoilType;
 import net.minecraft.block.Block;
-import net.minecraft.init.Blocks;
 import net.minecraft.item.ItemStack;
 import net.minecraft.world.World;
 import net.minecraft.world.gen.feature.WorldGenAbstractTree;
 
-// Thank you ExtraBiomesXL for being CC
-abstract class SmallTreeWorldGenBase extends WorldGenAbstractTree {
+import javax.annotation.Nullable;
+import java.util.Arrays;
+import java.util.EnumSet;
+import java.util.Random;
 
+public abstract class TreeWorldgenBase extends WorldGenAbstractTree {
     int leafCount = 0;
     private EnumSet<SoilType> soils = EnumSet.of(SoilType.GENERIC);
 
-    public SmallTreeWorldGenBase(boolean par1) {
+    public final TreeBlockSet blockSet;
+    public final SaplingLayout saplingLayout;
+
+    public TreeWorldgenBase(boolean par1, TreeBlockSet blockSet, SaplingLayout saplingLayout) {
         super(par1);
+        this.blockSet = blockSet;
+        this.saplingLayout = saplingLayout;
     }
+
+    protected boolean checkTree(World world, Random rand, int x, int y, int z, int height, double radius) {
+        final int chunkCheck = (int) Math.ceil(radius) + 5;
+
+        return
+            hasValidSoil(world, x, y, z, saplingLayout) &&
+            hasValidSaplings(world, x, y, z, saplingLayout) &&
+            canTreeFitVertically(y, height) &&
+            // Make sure that all the needed chunks are loaded
+            world.checkChunksExist(
+                x - chunkCheck,
+                y - chunkCheck,
+                z - chunkCheck,
+                x + chunkCheck,
+                y + chunkCheck,
+                z + chunkCheck) &&
+            checkTreeShape(world, rand, x, y, z, height, radius);
+    }
+
+    public boolean canTreeFitVertically(int y, int height) {
+        return y >= 1 && y + height + 4 <= 256;
+    }
+
+    abstract boolean checkTreeShape(World world, Random rand, int x, int y, int z, int height, double radius);
 
     // Gets set by the tree registry!
     final void setSoils(EnumSet<SoilType> soils) {
@@ -42,106 +72,109 @@ abstract class SmallTreeWorldGenBase extends WorldGenAbstractTree {
         return true;
     }
 
-    public boolean check1x1Trunk(int x, int y, int z, int height, Block log, World world) {
-        for (int y1 = y + 1; y1 < y + height; y1++) {
-            if (!world.isAirBlock(x, y1, z)) return false;
+    protected final boolean hasValidSaplings(World world, int x, int y, int z, SaplingLayout layout) {
+        for (SaplingLayout.Offset offset : layout.getOffsets()) {
+            int saplingX = x + offset.x();
+            int saplingZ = z + offset.z();
+            if (!world.blockExists(saplingX, y, saplingZ) || world.getBlock(saplingX, y, saplingZ) != blockSet.sapling) return false;
+        }
+        return true;
+    }
+
+    // TODO find a better spot for all these methods
+    public boolean placeTrunk(int x, int y, int z, int[][] height, Block log, World world) {
+        int size = height.length;
+
+        for (int j = 0; j < size; j++) {
+            for (int k = 0; k < size; k++) {
+                try {
+                    for (int l = 0; l < height[j][k]; l++) {
+                        setBlockAndNotifyAdequately(world, x + j, y + l, z + k, log, 3);
+                    }
+                } catch (IndexOutOfBoundsException _) {
+                    throw new IllegalArgumentException(
+                        "Height array is malformed for block " + log + ": " + Arrays.deepToString(height));
+                }
+            }
         }
 
         return true;
+    }
+
+    public boolean checkTrunk(int x, int y, int z, int[][] height, @Nullable Block log, World world) {
+        int size = height.length;
+
+        for (int j = 0; j < size; j++) {
+            for (int k = 0; k < size; k++) {
+                try {
+                    for (int l = 0; l < height[j][k]; l++) {
+                        // TODO once the logic for the height array calculation is implemented it should probably go in
+                        // here to avoid looping through the array again
+                        if (!world.getBlock(x + j, y + l, z + k)
+                            .isReplaceable(world, x + j, y + l, z + k)) return false;
+                    }
+                } catch (IndexOutOfBoundsException _) {
+                    throw new IllegalArgumentException(
+                        "Height array is malformed for block " + log + ": " + Arrays.deepToString(height));
+                }
+            }
+        }
+
+        return true;
+    }
+
+    public boolean check1x1Trunk(int x, int y, int z, int height, Block log, World world) {
+        return checkTrunk(x, y, z, new int[][] { new int[] { height } }, log, world);
     }
 
     public boolean place1x1Trunk(int x, int y, int z, int height, Block log, World world) {
-        Block logBlock = Block.getBlockFromItem(log.getItem(world, x, y, z));
-        // Place the wood blocks
-        for (int y1 = y; y1 < y + height; y1++) {
-            setBlockAndNotifyAdequately(world, x, y1, z, logBlock, 1); // TODO: Placeholder int
-        }
-
-        return true;
-    }
-
-    public boolean place2x2Trunk(int x, int y, int z, int height, Block log, World world) {
-        for (int y1 = y; y1 < y + height; y1++) {
-            setBlockAndNotifyAdequately(world, x, y1, z, log, 0);
-            setBlockAndNotifyAdequately(world, x + 1, y1, z, log, 1);
-            setBlockAndNotifyAdequately(world, x, y1, z + 1, log, 3);
-            setBlockAndNotifyAdequately(world, x + 1, y1, z + 1, log, 2);
-        }
-
-        return true;
+        return placeTrunk(x, y, z, new int[][] { new int[] { height } }, log, world);
     }
 
     public boolean check2x2Trunk(int x, int y, int z, int height, Block log, World world, boolean inWater) {
-        if (inWater) {
-            for (int y1 = y + 1; y1 < y + height; y1++) {
-                Block b00 = world.getBlock(x, y1, z);
-                Block b10 = world.getBlock(x + 1, y1, z);
-                Block b01 = world.getBlock(x, y1, z + 1);
-                Block b11 = world.getBlock(x + 1, y1, z + 1);
-                if (b00 != null && !b00.equals(Blocks.water) && !b00.isReplaceable(world, x, y1, z)) return false;
-                if (b01 != null && !b01.equals(Blocks.water) && !b01.isReplaceable(world, x + 1, y1, z)) return false;
-                if (b10 != null && !b10.equals(Blocks.water) && !b10.isReplaceable(world, x, y1, z + 1)) return false;
-                if (b11 != null && !b11.equals(Blocks.water) && !b11.isReplaceable(world, x + 1, y1, z + 1))
-                    return false;
-            }
-        } else {
-            for (int y1 = y + 1; y1 < y + height; y1++) {
-                if (!world.isAirBlock(x, y1, z)) return false;
-                if (!world.isAirBlock(x + 1, y1, z)) return false;
-                if (!world.isAirBlock(x, y1, z + 1)) return false;
-                if (!world.isAirBlock(x + 1, y1, z + 1)) return false;
-            }
-        }
-
-        return true;
+        return checkTrunk(
+            x,
+            y,
+            z,
+            new int[][] { new int[] { height, height }, new int[] { height, height } },
+            log,
+            world);
     }
 
-    public boolean place4x4PlusSignTrunk(int x, int y, int z, int height, Block log, World world) {
-        for (int y1 = y; y1 < y + height; y1++) {
-            setBlockAndNotifyAdequately(world, x, y1, z, log, 0);
-            setBlockAndNotifyAdequately(world, x - 1, y1, z, log, 1);
-            setBlockAndNotifyAdequately(world, x + 1, y1, z, log, 1);
-            setBlockAndNotifyAdequately(world, x + 2, y1, z, log, 1);
-            setBlockAndNotifyAdequately(world, x, y1, z - 1, log, 3);
-            setBlockAndNotifyAdequately(world, x, y1, z + 1, log, 3);
-            setBlockAndNotifyAdequately(world, x, y1, z + 2, log, 3);
-            setBlockAndNotifyAdequately(world, x - 1, y1, z + 1, log, 2);
-            setBlockAndNotifyAdequately(world, x + 1, y1, z - 1, log, 2);
-            setBlockAndNotifyAdequately(world, x + 1, y1, z + 1, log, 2);
-            setBlockAndNotifyAdequately(world, x + 2, y1, z + 1, log, 2);
-            setBlockAndNotifyAdequately(world, x + 1, y1, z + 2, log, 2);
-        }
-
-        return true;
+    public boolean place2x2Trunk(int x, int y, int z, int height, Block log, World world) {
+        return placeTrunk(
+            x,
+            y,
+            z,
+            new int[][] { new int[] { height, height }, new int[] { height, height } },
+            log,
+            world);
     }
 
     public boolean check4x4PlusSignTrunk(int x, int y, int z, int height, Block log, World world, boolean inWater) {
-        if (inWater) {
-            for (int y1 = y + 1; y1 < y + height; y1++) {
-                Block b00 = world.getBlock(x, y1, z);
-                Block b10 = world.getBlock(x + 1, y1, z);
-                Block b01 = world.getBlock(x, y1, z + 1);
-                Block b11 = world.getBlock(x + 1, y1, z + 1);
-                if (b00 != null && !b00.equals(Blocks.water) && !b00.isReplaceable(world, x, y1, z)) return false;
-                if (b01 != null && !b01.equals(Blocks.water) && !b01.isReplaceable(world, x + 1, y1, z)) return false;
-                if (b10 != null && !b10.equals(Blocks.water) && !b10.isReplaceable(world, x, y1, z + 1)) return false;
-                if (b11 != null && !b11.equals(Blocks.water) && !b11.isReplaceable(world, x + 1, y1, z + 1))
-                    return false;
-            }
-        } else {
-            for (int y1 = y + 1; y1 < y + height; y1++) {
-                if (!world.isAirBlock(x, y1, z)) return false;
-                if (!world.isAirBlock(x + 1, y1, z)) return false;
-                if (!world.isAirBlock(x, y1, z + 1)) return false;
-                if (!world.isAirBlock(x + 1, y1, z + 1)) return false;
-            }
-        }
+        return checkTrunk(
+            x,
+            y,
+            z,
+            new int[][] { new int[] { 0, height, height, 0 }, new int[] { height, height, height, height },
+                new int[] { height, height, height, height }, new int[] { 0, height, height, 0 } },
+            log,
+            world);
+    }
 
-        return true;
+    public boolean place4x4PlusSignTrunk(int x, int y, int z, int height, Block log, World world) {
+        return placeTrunk(
+            x,
+            y,
+            z,
+            new int[][] { new int[] { 0, height, height, 0 }, new int[] { height, height, height, height },
+                new int[] { height, height, height, height }, new int[] { 0, height, height, 0 } },
+            log,
+            world);
     }
 
     public boolean placeKnee(int x, int y, int z, int height, int direction, ItemStack logs, ItemStack knees,
-        World world) {
+                             World world) {
         Block logBlock = Block.getBlockFromItem(logs.getItem());
 
         if (direction > 3) return false;
@@ -186,129 +219,42 @@ abstract class SmallTreeWorldGenBase extends WorldGenAbstractTree {
     public boolean checkBlockLine(int[] start, int[] end, Block log, World world) {
         if (start.length != 3 || end.length != 3) return false;
 
-        // Get the direction vector
-        int[] direction = { start[0] - end[0], start[1] - end[1], start[2] - end[2] };
-        if (Math.abs(direction[2]) > Math.abs(direction[1]) && Math.abs(direction[2]) > Math.abs(direction[0])) {
-            // We are going to use the y axis as our major axis
-            if (direction[2] >= 0) {
-                for (int z = start[2]; z >= end[2]; z--) {
-                    double m = (z - start[2]) / (double) direction[2];
-                    int x = (int) (start[0] + (direction[0] * m));
-                    int y = (int) (start[1] + (direction[1] * m));
-                    if (!world.isAirBlock(x, y, z)) return false;
-                }
-            } else {
-                for (int z = start[2]; z <= end[2]; z++) {
-                    double m = (z - start[2]) / (double) direction[2];
-                    int x = (int) (start[0] + (direction[0] * m));
-                    int y = (int) (start[1] + (direction[1] * m));
-                    if (!world.isAirBlock(x, y, z)) return false;
-                }
-            }
-        } else if (Math.abs(direction[0]) > Math.abs(direction[1])) {
-            // Treverse along the x axis
-            if (direction[0] >= 0) {
-                for (int x = start[0]; x >= end[0]; x--) {
-                    double m = (x - start[0]) / (double) direction[0];
-                    int z = (int) (start[2] + (direction[2] * m));
-                    int y = (int) (start[1] + (direction[1] * m));
-                    if (!world.isAirBlock(x, y, z)) return false;
-                }
-            } else {
-                for (int x = start[0]; x <= end[0]; x++) {
-                    double m = (x - start[0]) / (double) direction[0];
-                    int z = (int) (start[2] + (direction[2] * m));
-                    int y = (int) (start[1] + (direction[1] * m));
-                    if (!world.isAirBlock(x, y, z)) return false;
-                }
-            }
-        } else {
-            // We will use the y axis as our major axis
-            if (direction[1] >= 0) {
-                for (int y = start[1]; y >= end[1]; y--) {
-                    double m = (y - start[1]) / (double) direction[1];
-                    int x = (int) (start[0] + (direction[0] * m));
-                    int z = (int) (start[2] + (direction[2] * m));
-                    if (!world.isAirBlock(x, y, z)) return false;
-                }
-            } else {
-                for (int y = start[1]; y <= end[1]; y++) {
-                    double m = (y - start[1]) / (double) direction[1];
-                    int x = (int) (start[0] + (direction[0] * m));
-                    int z = (int) (start[2] + (direction[2] * m));
-                    if (!world.isAirBlock(x, y, z)) return false;
-                }
-            }
+        int dx = end[0] - start[0];
+        int dy = end[1] - start[1];
+        int dz = end[2] - start[2];
+
+        // Number of steps = length of the longest axis
+        int steps = Math.max(Math.abs(dx), Math.max(Math.abs(dy), Math.abs(dz)));
+
+        for (int i = 0; i <= steps; i++) {
+            double t = (steps == 0) ? 0 : (double) i / steps;
+            int x = (int) Math.round(start[0] + dx * t);
+            int y = (int) Math.round(start[1] + dy * t);
+            int z = (int) Math.round(start[2] + dz * t);
+            if (!world.isAirBlock(x, y, z)) return false;
         }
 
         return true;
     }
 
-    public boolean placeBlockLine(int[] start, int[] end, Block logBlock, World world) {
-        if (start.length != 3 || end.length != 3) return false;
+    public void placeBlockLine(int[] start, int[] end, Block logBlock, World world) {
+        if (start.length != 3 || end.length != 3) return;
 
-        // Get the direction vector
-        int[] direction = { start[0] - end[0], start[1] - end[1], start[2] - end[2] };
-        if (Math.abs(direction[2]) > Math.abs(direction[1]) && Math.abs(direction[2]) > Math.abs(direction[0])) {
-            // We are going to use the y axis as our major axis
-            if (direction[2] >= 0) {
-                for (int z = start[2]; z >= end[2]; z--) {
-                    double m = (z - start[2]) / (double) direction[2];
-                    int x = (int) (start[0] + (direction[0] * m));
-                    int y = (int) (start[1] + (direction[1] * m));
-                    if (world.isAirBlock(x, y, z)) setBlockAndNotifyAdequately(world, x, y, z, logBlock, 1 | 8);
-                    // TODO: Placeholder 1
-                }
-            } else {
-                for (int z = start[2]; z <= end[2]; z++) {
-                    double m = (z - start[2]) / (double) direction[2];
-                    int x = (int) (start[0] + (direction[0] * m));
-                    int y = (int) (start[1] + (direction[1] * m));
-                    if (world.isAirBlock(x, y, z)) setBlockAndNotifyAdequately(world, x, y, z, logBlock, 1 | 8);
-                    // TODO: Placeholder 1
-                }
-            }
-        } else if (Math.abs(direction[0]) > Math.abs(direction[1])) {
-            // Treverse along the x axis
-            if (direction[0] >= 0) {
-                for (int x = start[0]; x >= end[0]; x--) {
-                    double m = (x - start[0]) / (double) direction[0];
-                    int z = (int) (start[2] + (direction[2] * m));
-                    int y = (int) (start[1] + (direction[1] * m));
-                    if (world.isAirBlock(x, y, z)) setBlockAndNotifyAdequately(world, x, y, z, logBlock, 1 | 4);
-                    // TODO: Placeholder 1
-                }
-            } else {
-                for (int x = start[0]; x <= end[0]; x++) {
-                    double m = (x - start[0]) / (double) direction[0];
-                    int z = (int) (start[2] + (direction[2] * m));
-                    int y = (int) (start[1] + (direction[1] * m));
-                    if (world.isAirBlock(x, y, z)) setBlockAndNotifyAdequately(world, x, y, z, logBlock, 1 | 4);
-                    // TODO: Placeholder 1
-                }
-            }
-        } else {
-            // We will use the y axis as our major axis
-            if (direction[1] >= 0) {
-                for (int y = start[1]; y >= end[1]; y--) {
-                    double m = (y - start[1]) / (double) direction[1];
-                    int x = (int) (start[0] + (direction[0] * m));
-                    int z = (int) (start[2] + (direction[2] * m));
-                    if (world.isAirBlock(x, y, z)) setBlockAndNotifyAdequately(world, x, y, z, logBlock, 1);
-                    // TODO: Placeholder 1
-                }
-            } else {
-                for (int y = start[1]; y <= end[1]; y++) {
-                    double m = (y - start[1]) / (double) direction[1];
-                    int x = (int) (start[0] + (direction[0] * m));
-                    int z = (int) (start[2] + (direction[2] * m));
-                    if (world.isAirBlock(x, y, z)) setBlockAndNotifyAdequately(world, x, y, z, logBlock, 1);
-                    // TODO: Placeholder 1
-                }
-            }
+        int dx = end[0] - start[0];
+        int dy = end[1] - start[1];
+        int dz = end[2] - start[2];
+
+        // Number of steps = length of the longest axis
+        int steps = Math.max(Math.abs(dx), Math.max(Math.abs(dy), Math.abs(dz)));
+
+        for (int i = 0; i <= steps; i++) {
+            double t = (steps == 0) ? 0 : (double) i / steps;
+            int x = (int) Math.round(start[0] + dx * t);
+            int y = (int) Math.round(start[1] + dy * t);
+            int z = (int) Math.round(start[2] + dz * t);
+            if (world.isAirBlock(x, y, z)) setBlockAndNotifyAdequately(world, x, y, z, logBlock, 1 | 8);
+            // TODO: Placeholder 1
         }
-
-        return true;
     }
 
     public boolean placeThinBlockLine(int[] start, int[] end, Block logBlock, World world) {

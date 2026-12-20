@@ -1,34 +1,22 @@
 package net.junedev.viridium.worldgen.treegen;
 
-import java.util.EnumSet;
-import java.util.Random;
-
-import net.junedev.viridium.blocks.sets.WoodBlockSet;
-import net.junedev.viridium.blocks.sets.large_tree.LargeTreeBlockSet;
+import net.junedev.viridium.blocks.sets.TreeBlockSet;
 import net.junedev.viridium.worldgen.SoilType;
 import net.minecraft.block.Block;
 import net.minecraft.world.World;
 
-public class CoconutPalmTreeGen extends LargeTreeWorldGenBase {
+import java.util.EnumSet;
+import java.util.Random;
 
-    public Block leafBlock;
-    public Block trunkBlock;
+public class CoconutPalmTreeGen extends TreeWorldgenBase {
 
     public int[] dirs;
     public int randX;
     public int randZ;
 
-    public CoconutPalmTreeGen(boolean par1, WoodBlockSet blockSet) {
-        super(par1);
+    public CoconutPalmTreeGen(boolean par1, TreeBlockSet blockSet) {
+        super(par1, blockSet, SaplingLayout.SINGLE);
         setSoils(EnumSet.of(SoilType.GENERIC, SoilType.SAND));
-
-        // Cast to a valid type and throw exception if blockSet could not be cast
-        if (blockSet instanceof LargeTreeBlockSet tree) {
-            this.leafBlock = tree.leaves;
-            this.trunkBlock = tree.log;
-        } else {
-            throw new IllegalArgumentException("Tree generation requires a tree block set");
-        }
 
         this.dirs = new int[] { -1, 0, 1 };
         this.randX = new Random().nextInt(dirs.length);
@@ -46,6 +34,9 @@ public class CoconutPalmTreeGen extends LargeTreeWorldGenBase {
         // Store the seed
         lastSeed = rand.nextLong();
 
+        final int height = rand.nextInt(trunkHeightVariance) + baseTrunkHeight;
+        final double radius = leafCanopyWidth / 2.0D;
+
         // Make sure the tree can generate
         if (!checkTree(world, new Random(lastSeed), x, y, z)) return false;
 
@@ -58,7 +49,6 @@ public class CoconutPalmTreeGen extends LargeTreeWorldGenBase {
     public static final int trunkCurveBaseHeight = 3;
     public static final int leafCanopyWidth = 5; // How many blocks will this tree cover
 
-    static int last = 0;
 
     private boolean checkTree(World world, Random rand, int x, int y, int z) {
         final int height = rand.nextInt(trunkHeightVariance) + baseTrunkHeight;
@@ -67,6 +57,7 @@ public class CoconutPalmTreeGen extends LargeTreeWorldGenBase {
 
         // Make sure that a tree can grow on the soil (Currently dirt/sand)
         if (!hasValidSoil(world, x, y, z, SaplingLayout.SINGLE)) return false;
+        if (!hasValidSaplings(world, x, y, z, SaplingLayout.SINGLE)) return false;
 
         // make sure that we have room to grow the tree
         if (y >= 256 - height - 4) return false;
@@ -84,8 +75,8 @@ public class CoconutPalmTreeGen extends LargeTreeWorldGenBase {
             z + chunkCheck)) return false;
 
         // Draw the main trunk
-        if (!check1x1Trunk(x, y, z, trunkCurveBaseHeight, this.trunkBlock, world)) return false;
-        if (!checkCanopy(
+        if (!check1x1Trunk(x, y, z, trunkCurveBaseHeight, blockSet.log, world)) return false;
+        return checkCanopy(
             world,
             x,
             2 * this.dirs[this.randX],
@@ -93,9 +84,22 @@ public class CoconutPalmTreeGen extends LargeTreeWorldGenBase {
             z,
             2 * this.dirs[this.randZ],
             radius,
-            height)) return false;
+            height);
+    }
 
-        return true;
+    @Override
+    boolean checkTreeShape(World world, Random rand, int x, int y, int z, int height, double radius) {
+        // Draw the main trunk
+        if (!check1x1Trunk(x, y, z, trunkCurveBaseHeight, blockSet.log, world)) return false;
+        return checkCanopy(
+            world,
+            x,
+            2 * this.dirs[this.randX],
+            y + height - 2,
+            z,
+            2 * this.dirs[this.randZ],
+            radius,
+            height);
     }
 
     private boolean generateTree(World world, Random rand, int x, int y, int z) {
@@ -132,7 +136,7 @@ public class CoconutPalmTreeGen extends LargeTreeWorldGenBase {
             trunkCurveBaseHeight,
             baseTrunkHeight,
             variance,
-            this.trunkBlock,
+            blockSet.log,
             world)) {
             generateCanopy(
                 world,
@@ -144,7 +148,7 @@ public class CoconutPalmTreeGen extends LargeTreeWorldGenBase {
                 2 * (this.dirs[this.randZ]),
                 radius,
                 height,
-                this.leafBlock);
+                blockSet.leaves);
 
             return true;
         }

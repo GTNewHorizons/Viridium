@@ -1,15 +1,14 @@
 package net.junedev.viridium.plants;
 
+import net.minecraft.block.Block;
+
 import java.util.List;
 import java.util.Objects;
-
-import net.minecraft.block.Block;
 
 public final class PlantType<B> {
 
     private final String registryName;
     private final PlantForm<B> form;
-    private SeedType seedType = SeedType.NONE;
 
     private B blocks;
 
@@ -43,14 +42,5 @@ public final class PlantType<B> {
             throw new IllegalStateException("Blocks of plant '" + registryName + "' were already created");
         }
         blocks = form.createBlocks(registryName);
-    }
-
-    public PlantType<B> withSeedType(SeedType seedType) {
-        this.seedType = seedType;
-        return this;
-    }
-
-    public SeedType getSeedType() {
-        return seedType;
     }
 }

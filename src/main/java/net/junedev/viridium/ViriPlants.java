@@ -1,30 +1,17 @@
 package net.junedev.viridium;
 
-import java.util.function.Function;
-
-import net.junedev.viridium.blocks.sets.LargeWoodBlockSet;
 import net.junedev.viridium.blocks.sets.WoodBlockSet;
-import net.junedev.viridium.blocks.sets.large_tree.AmericanChestnutBlockSet;
-import net.junedev.viridium.blocks.sets.large_tree.BurntLeavesTreeBlockSet;
-import net.junedev.viridium.blocks.sets.large_tree.LargeTreeBlockSet;
-import net.junedev.viridium.blocks.sets.large_tree.PalmTreeBlockSet;
-import net.junedev.viridium.blocks.sets.large_tree.RubberTreeBlockSet;
-import net.junedev.viridium.blocks.sets.large_tree.WeepingWillowBlockSet;
-import net.junedev.viridium.blocks.sets.large_tree.WhitePoplarBlockSet;
+import net.junedev.viridium.blocks.sets.large_tree.*;
 import net.junedev.viridium.blocks.sets.small_tree.SmallTreeBlockSet;
 import net.junedev.viridium.blocks.vanilike.BaseSeedling;
 import net.junedev.viridium.items.BaseSeed;
 import net.junedev.viridium.plants.PlantCategory;
 import net.junedev.viridium.plants.PlantRegistry;
 import net.junedev.viridium.plants.PlantType;
-import net.junedev.viridium.plants.forms.BushForm;
-import net.junedev.viridium.plants.forms.FernForm;
-import net.junedev.viridium.plants.forms.FlowerForm;
-import net.junedev.viridium.plants.forms.GroundCoverForm;
-import net.junedev.viridium.plants.forms.SmallGrassForm;
-import net.junedev.viridium.plants.forms.TallPlantForm;
-import net.junedev.viridium.plants.forms.WoodSetForm;
+import net.junedev.viridium.plants.forms.*;
 import net.minecraft.block.Block;
+
+import java.util.function.Function;
 
 public final class ViriPlants {
 
@@ -445,7 +432,7 @@ public final class ViriPlants {
     public static final PlantType<LargeTreeBlockSet> COOLIBAH = largeTree("coolibah");
     public static final PlantType<LargeTreeBlockSet> DAHURIAN_LARCH = largeTreeCone("dahurian_larch");
     public static final PlantType<LargeTreeBlockSet> DRAGONS_BLOOD = largeTree("dragons_blood");
-    public static final PlantType<LargeWoodBlockSet> DRIFTWOOD = wood("driftwood", LargeWoodBlockSet::new);
+    public static final PlantType<DriftwoodBlockSet> DRIFTWOOD = wood("driftwood", DriftwoodBlockSet::new);
     public static final PlantType<LargeTreeBlockSet> EBONY = largeTree("ebony");
     public static final PlantType<BurntLeavesTreeBlockSet> GIANT_SEQUOIA = largeTree(
         "giant_sequoia",
@@ -480,9 +467,7 @@ public final class ViriPlants {
     public static final PlantType<WeepingWillowBlockSet> WEEPING_WILLOW = largeTree(
         "weeping_willow",
         WeepingWillowBlockSet::new);
-    public static final PlantType<WhitePoplarBlockSet> WHITE_POPLAR = largeTree(
-        "white_poplar",
-        WhitePoplarBlockSet::new);
+    public static final PlantType<LargeTreeBlockSet> WHITE_POPLAR = largeTree("white_poplar");
     public static final PlantType<LargeTreeBlockSet> YEW = largeTree("yew");
 
     // ===== Helpers =====
@@ -579,18 +564,18 @@ public final class ViriPlants {
         return largeTree(registryName, LargeTreeBlockSet::nutBlockSet);
     }
 
-    private static <S extends LargeWoodBlockSet> PlantType<S> largeTree(String registryName,
-        Function<String, S> blockSetFactory) {
+    private static <S extends LargeTreeBlockSet> PlantType<S> largeTree(String registryName,
+                                                                        Function<String, S> blockSetFactory) {
         return woodSet(registryName, PlantCategory.LARGE_TREE, blockSetFactory);
     }
 
     private static <S extends WoodBlockSet> PlantType<S> wood(String registryName,
-        Function<String, S> blockSetFactory) {
+                                                              Function<String, S> blockSetFactory) {
         return woodSet(registryName, PlantCategory.WOOD, blockSetFactory);
     }
 
     private static <S extends WoodBlockSet> PlantType<S> woodSet(String registryName, PlantCategory category,
-        Function<String, S> blockSetFactory) {
+                                                                 Function<String, S> blockSetFactory) {
         return PlantRegistry.register(registryName, new WoodSetForm<>(category, blockSetFactory));
     }
 }
