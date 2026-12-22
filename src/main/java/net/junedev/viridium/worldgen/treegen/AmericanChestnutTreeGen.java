@@ -27,10 +27,7 @@ public class AmericanChestnutTreeGen extends DeciduousTreeGen {
     @Override
     protected boolean checkTreeShape(World world, Random rand, int x, int y, int z, int height, double radius) {
         final int trunkPercent = (int) (height * this.trunkHeightPercent);
-
-//        for (SaplingLayout.Offset offset : saplingLayout.getOffsets()) {
-//            world.setBlock(x + offset.x(), y, z + offset.z(), Blocks.air, 0, 4);
-//        }
+        
         // Draw the main trunk
         if (!check2x2Trunk(x, y, z, trunkPercent + 3, blockSet.log, world, false)) return false;
         // Generate the branches
