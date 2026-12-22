@@ -3,14 +3,18 @@ package net.junedev.viridium.worldgen.treegen;
 import net.junedev.viridium.blocks.sets.TreeBlockSet;
 import net.junedev.viridium.worldgen.SoilType;
 import net.minecraft.block.Block;
+import net.minecraft.init.Blocks;
 import net.minecraft.item.ItemStack;
 import net.minecraft.world.World;
 import net.minecraft.world.gen.feature.WorldGenAbstractTree;
+import org.apache.logging.log4j.Level;
 
 import javax.annotation.Nullable;
 import java.util.Arrays;
 import java.util.EnumSet;
 import java.util.Random;
+
+import static net.junedev.viridium.Viridium.LOGGER;
 
 public abstract class TreeWorldgenBase extends WorldGenAbstractTree {
     int leafCount = 0;
@@ -83,6 +87,7 @@ public abstract class TreeWorldgenBase extends WorldGenAbstractTree {
 
     // TODO find a better spot for all these methods
     public boolean placeTrunk(int x, int y, int z, int[][] height, Block log, World world) {
+
         int size = height.length;
 
         for (int j = 0; j < size; j++) {
@@ -102,6 +107,9 @@ public abstract class TreeWorldgenBase extends WorldGenAbstractTree {
     }
 
     public boolean checkTrunk(int x, int y, int z, int[][] height, @Nullable Block log, World world) {
+
+        replaceSaplingsWithAir(world, x, y, z);
+
         int size = height.length;
 
         for (int j = 0; j < size; j++) {
@@ -121,6 +129,12 @@ public abstract class TreeWorldgenBase extends WorldGenAbstractTree {
         }
 
         return true;
+    }
+
+    public void replaceSaplingsWithAir(World world, int x, int y, int z) {
+        for (SaplingLayout.Offset offset : saplingLayout.getOffsets()) {
+            world.setBlock(x + offset.x(), y, z + offset.z(), Blocks.air, 0, 4);
+        }
     }
 
     public boolean check1x1Trunk(int x, int y, int z, int height, Block log, World world) {

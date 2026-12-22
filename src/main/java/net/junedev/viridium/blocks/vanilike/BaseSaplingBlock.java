@@ -90,9 +90,6 @@ public class BaseSaplingBlock extends BlockSapling implements IBlockScientificNa
             SaplingLayout.Offset offset = offsets.get(i);
             metadata[i] = world.getBlockMetadata(match.originX() + offset.x(), y, match.originZ() + offset.z());
         }
-        for (SaplingLayout.Offset offset : offsets) {
-            world.setBlock(match.originX() + offset.x(), y, match.originZ() + offset.z(), Blocks.air, 0, 4);
-        }
 
         if (!generator.generate(world, rand, match.originX(), y, match.originZ())) {
             // Restore them if the tree was not placed
