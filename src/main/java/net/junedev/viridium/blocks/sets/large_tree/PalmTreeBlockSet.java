@@ -1,19 +1,20 @@
 package net.junedev.viridium.blocks.sets.large_tree;
 
-import cpw.mods.fml.common.registry.GameRegistry;
+import java.util.List;
+
 import net.junedev.viridium.blocks.vanilike.BaseFullLog;
 import net.junedev.viridium.blocks.vanilike.BaseSeedling;
 import net.junedev.viridium.items.BaseSeed;
 import net.minecraft.block.Block;
 
-import java.util.List;
+import cpw.mods.fml.common.registry.GameRegistry;
 
 public class PalmTreeBlockSet extends LargeTreeBlockSet {
 
     public final Block crown;
 
     public PalmTreeBlockSet(String name) {
-        super(name, "seeds", BaseSeedling::new, BaseSeed::new);
+        super(name, "_seeds", BaseSeedling::new, BaseSeed::new);
 
         crown = new BaseFullLog().setBlockName(name + "_crown")
             .setBlockTextureName(getAssetDirectory() + name + "_crown");

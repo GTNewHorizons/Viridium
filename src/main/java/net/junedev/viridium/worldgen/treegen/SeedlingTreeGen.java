@@ -1,11 +1,11 @@
 package net.junedev.viridium.worldgen.treegen;
 
+import java.util.EnumSet;
+import java.util.Random;
+
 import net.junedev.viridium.blocks.sets.TreeBlockSet;
 import net.junedev.viridium.worldgen.SoilType;
 import net.minecraft.world.World;
-
-import java.util.EnumSet;
-import java.util.Random;
 
 public class SeedlingTreeGen extends TreeWorldgenBase {
 

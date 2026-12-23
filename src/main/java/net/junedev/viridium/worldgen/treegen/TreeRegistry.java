@@ -76,7 +76,7 @@ public final class TreeRegistry {
     }
 
     public static WorldGenerator createLargeGenerator(String treeId, TreeBlockSet blockSet, SaplingLayout layout,
-                                                      boolean notifiesNeighbors) {
+        boolean notifiesNeighbors) {
         TreeType tree = TREES.get(treeId);
         return tree == null ? createDefaultLargeGenerator(blockSet, notifiesNeighbors)
             : configureSoil(
@@ -86,7 +86,7 @@ public final class TreeRegistry {
     }
 
     public static WorldGenerator createSmallGenerator(String treeId, TreeBlockSet blockSet, SaplingLayout layout,
-                                                      boolean notifiesNeighbors) {
+        boolean notifiesNeighbors) {
         TreeType tree = TREES.get(treeId);
         return tree == null ? createDefaultSmallGenerator(blockSet, notifiesNeighbors)
             : configureSoil(
@@ -96,7 +96,7 @@ public final class TreeRegistry {
     }
 
     public static WorldGenerator createSeedlingGenerator(String treeId, TreeBlockSet blockSet, SaplingLayout layout,
-                                                         boolean notifiesNeighbors) {
+        boolean notifiesNeighbors) {
         TreeType tree = TREES.get(treeId);
         return tree == null ? createSeedlingGenerator(blockSet, notifiesNeighbors)
             : configureSoil(
@@ -137,6 +137,7 @@ public final class TreeRegistry {
 
     @FunctionalInterface
     public interface TreeGenerator {
+
         WorldGenerator get(String treeId, TreeBlockSet blockSet, SaplingLayout layout, boolean notifiesNeighbors);
     }
 

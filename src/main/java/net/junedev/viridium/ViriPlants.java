@@ -1,5 +1,7 @@
 package net.junedev.viridium;
 
+import java.util.function.Function;
+
 import net.junedev.viridium.blocks.sets.WoodBlockSet;
 import net.junedev.viridium.blocks.sets.large_tree.*;
 import net.junedev.viridium.blocks.sets.small_tree.SmallTreeBlockSet;
@@ -10,8 +12,6 @@ import net.junedev.viridium.plants.PlantRegistry;
 import net.junedev.viridium.plants.PlantType;
 import net.junedev.viridium.plants.forms.*;
 import net.minecraft.block.Block;
-
-import java.util.function.Function;
 
 public final class ViriPlants {
 
@@ -565,17 +565,17 @@ public final class ViriPlants {
     }
 
     private static <S extends LargeTreeBlockSet> PlantType<S> largeTree(String registryName,
-                                                                        Function<String, S> blockSetFactory) {
+        Function<String, S> blockSetFactory) {
         return woodSet(registryName, PlantCategory.LARGE_TREE, blockSetFactory);
     }
 
     private static <S extends WoodBlockSet> PlantType<S> wood(String registryName,
-                                                              Function<String, S> blockSetFactory) {
+        Function<String, S> blockSetFactory) {
         return woodSet(registryName, PlantCategory.WOOD, blockSetFactory);
     }
 
     private static <S extends WoodBlockSet> PlantType<S> woodSet(String registryName, PlantCategory category,
-                                                                 Function<String, S> blockSetFactory) {
+        Function<String, S> blockSetFactory) {
         return PlantRegistry.register(registryName, new WoodSetForm<>(category, blockSetFactory));
     }
 }

@@ -1,14 +1,15 @@
 package net.junedev.viridium.blocks.sets;
 
-import cpw.mods.fml.common.registry.GameRegistry;
-import net.junedev.viridium.blocks.vanilike.*;
-import net.junedev.viridium.items.BaseSlabItem;
-import net.minecraft.block.Block;
-
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.function.Supplier;
+
+import net.junedev.viridium.blocks.vanilike.*;
+import net.junedev.viridium.items.BaseSlabItem;
+import net.minecraft.block.Block;
+
+import cpw.mods.fml.common.registry.GameRegistry;
 
 public abstract class WoodBlockSet {
 
@@ -26,12 +27,13 @@ public abstract class WoodBlockSet {
         planks = new BasePlanks().setBlockName(name + "_planks")
             .setBlockTextureName(getAssetDirectory() + name + "_planks");
 
-        this.log = log.get().setBlockName(name + "_log")
+        this.log = log.get()
+            .setBlockName(name + "_log")
             .setBlockTextureName(getAssetDirectory() + name + "_log");
 
         // TODO: Change to custom block type?
         bark = new BaseBark().setBlockName(name + "_bark")
-            .setBlockTextureName(getAssetDirectory() + name + getBarkDirectory());
+            .setBlockTextureName(getAssetDirectory() + name + getBarkTextureSuffix());
 
         stairs = new BaseStairs(planks).setBlockName(name + "_planks_stairs");
         fence = new BaseFence(planks).setBlockName(name + "_planks_fence");
@@ -55,12 +57,11 @@ public abstract class WoodBlockSet {
 
     public abstract String getAssetDirectory();
 
-    public abstract String getBarkDirectory();
+    public abstract String getBarkTextureSuffix();
 
     // Every block of this set that has an inventory item. The double slab is left out because it has none.
     // Returns a new mutable list so subclasses can append their own blocks.
     public List<Block> getBlocksWithItems() {
-        return new ArrayList<>(Arrays.asList(planks, stairs, fence, fenceGate, slab, log,
-            bark));
+        return new ArrayList<>(Arrays.asList(planks, stairs, fence, fenceGate, slab, log, bark));
     }
 }

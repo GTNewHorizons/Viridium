@@ -1,9 +1,9 @@
 package net.junedev.viridium.plants;
 
-import net.minecraft.block.Block;
-
 import java.util.List;
 import java.util.Objects;
+
+import net.minecraft.block.Block;
 
 public final class PlantType<B> {
 

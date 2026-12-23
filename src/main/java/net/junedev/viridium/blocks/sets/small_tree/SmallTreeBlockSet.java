@@ -1,5 +1,7 @@
 package net.junedev.viridium.blocks.sets.small_tree;
 
+import java.util.function.BiFunction;
+
 import net.junedev.viridium.blocks.SmallLogBlock;
 import net.junedev.viridium.blocks.sets.TreeBlockSet;
 import net.junedev.viridium.blocks.vanilike.BaseSaplingBlock;
@@ -10,8 +12,6 @@ import net.junedev.viridium.items.TreeNut;
 import net.minecraft.block.Block;
 import net.minecraft.item.Item;
 
-import java.util.function.BiFunction;
-
 public class SmallTreeBlockSet extends TreeBlockSet {
 
     public SmallTreeBlockSet(String name) {
@@ -19,14 +19,14 @@ public class SmallTreeBlockSet extends TreeBlockSet {
     }
 
     public SmallTreeBlockSet(String name, int halfWidth, int faceHalfWidth, boolean doSidesConnect, String suffix,
-                             BlockFactory<BaseSeedling> seedling, BiFunction<Block, Block, Item> seed) {
-        super(name, () -> new SmallLogBlock(halfWidth, faceHalfWidth, doSidesConnect), suffix, seedling,
-            BaseSaplingBlock::createSmallTreeSapling, seed);
-    }
-
-    @Override
-    public String getSeedlingName() {
-        return "_seedling";
+        BlockFactory<BaseSeedling> seedling, BiFunction<Block, Block, Item> seed) {
+        super(
+            name,
+            () -> new SmallLogBlock(halfWidth, faceHalfWidth, doSidesConnect),
+            suffix,
+            seedling,
+            BaseSaplingBlock::createSmallTreeSapling,
+            seed);
     }
 
     @Override
@@ -35,7 +35,7 @@ public class SmallTreeBlockSet extends TreeBlockSet {
     }
 
     @Override
-    public String getBarkDirectory() {
+    public String getBarkTextureSuffix() {
         return "_bark";
     }
 

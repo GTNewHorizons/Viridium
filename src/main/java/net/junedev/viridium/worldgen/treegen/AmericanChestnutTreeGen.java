@@ -1,16 +1,15 @@
 package net.junedev.viridium.worldgen.treegen;
 
-import net.junedev.viridium.blocks.sets.TreeBlockSet;
-import net.minecraft.init.Blocks;
-import net.minecraft.world.World;
-
 import java.util.Random;
+
+import net.junedev.viridium.blocks.sets.TreeBlockSet;
+import net.minecraft.world.World;
 
 public class AmericanChestnutTreeGen extends DeciduousTreeGen {
 
     public AmericanChestnutTreeGen(boolean par1, TreeBlockSet blockSet, int baseTrunkHeight, int trunkHeightVariance,
-                                   double trunkHeightPercent, int baseBranchCount, int maxExtraBranches, int leafCanopyWidth,
-                                   int leafCanopyWidthVariance) {
+        double trunkHeightPercent, int baseBranchCount, int maxExtraBranches, int leafCanopyWidth,
+        int leafCanopyWidthVariance) {
         super(
             par1,
             blockSet,
@@ -27,16 +26,16 @@ public class AmericanChestnutTreeGen extends DeciduousTreeGen {
     @Override
     protected boolean checkTreeShape(World world, Random rand, int x, int y, int z, int height, double radius) {
         final int trunkPercent = (int) (height * this.trunkHeightPercent);
-        
+
         // Draw the main trunk
-        if (!check2x2Trunk(x, y, z, trunkPercent + 3, blockSet.log, world, false)) return false;
+        if (!check2x2Trunk(x, y, z, trunkPercent + 3, blockSet.log, world)) return false;
         // Generate the branches
         return checkBranches(world, rand, x, y + trunkPercent, z, height - trunkPercent - 1, radius);
     }
 
     @Override
     protected boolean generateTree(World world, Random rand, int x, int y, int z, int height, double radius,
-                                   int trunkPercent) {
+        int trunkPercent) {
         // Draw the main trunk
         if (place2x2Trunk(x, y, z, trunkPercent + 3, blockSet.log, world)) {
             // Generate the branches

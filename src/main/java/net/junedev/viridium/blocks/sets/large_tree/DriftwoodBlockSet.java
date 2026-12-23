@@ -15,7 +15,7 @@ public class DriftwoodBlockSet extends WoodBlockSet {
     }
 
     @Override
-    public String getBarkDirectory() {
+    public String getBarkTextureSuffix() {
         return "_log_side";
     }
 }

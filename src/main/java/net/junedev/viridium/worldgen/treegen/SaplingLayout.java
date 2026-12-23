@@ -1,12 +1,12 @@
 package net.junedev.viridium.worldgen.treegen;
 
-import net.minecraft.block.Block;
-import net.minecraft.world.World;
-
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.List;
+
+import net.minecraft.block.Block;
+import net.minecraft.world.World;
 
 public enum SaplingLayout {
 
@@ -41,7 +41,7 @@ public enum SaplingLayout {
             layouts,
             Comparator.comparingInt((SaplingLayout layout) -> layout.offsets.size())
                 .reversed());
-        LARGEST_FIRST = Collections.unmodifiableList(Arrays.asList(layouts));
+        LARGEST_FIRST = List.of(layouts);
     }
 
     public static List<SaplingLayout> largestFirst() {

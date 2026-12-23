@@ -1,6 +1,8 @@
 package net.junedev.viridium.blocks.sets.large_tree;
 
-import cpw.mods.fml.common.registry.GameRegistry;
+import java.util.List;
+import java.util.function.BiFunction;
+
 import net.junedev.viridium.blocks.sets.TreeBlockSet;
 import net.junedev.viridium.blocks.vanilike.BaseFullLog;
 import net.junedev.viridium.blocks.vanilike.BaseSaplingBlock;
@@ -11,9 +13,7 @@ import net.junedev.viridium.items.TreeNut;
 import net.minecraft.block.Block;
 import net.minecraft.item.Item;
 
-import java.util.List;
-import java.util.function.BiFunction;
-
+import cpw.mods.fml.common.registry.GameRegistry;
 
 public class LargeTreeBlockSet extends TreeBlockSet {
 
@@ -30,17 +30,12 @@ public class LargeTreeBlockSet extends TreeBlockSet {
     }
 
     @Override
-    public String getSeedlingName() {
-        return "_crop";
-    }
-
-    @Override
     public String getAssetDirectory() {
         return "large_trees/";
     }
 
     @Override
-    public String getBarkDirectory() {
+    public String getBarkTextureSuffix() {
         return "_log_side";
     }
 
@@ -66,7 +61,7 @@ public class LargeTreeBlockSet extends TreeBlockSet {
     public static LargeTreeBlockSet fruitBlockSet(String name) {
         return new LargeTreeBlockSet(
             name,
-            "fruit",
+            "_fruit",
             BaseSeedling::new,
             (seedling, soilblock) -> new TreeFruit(1, 1.0f, seedling, soilblock));
     }
