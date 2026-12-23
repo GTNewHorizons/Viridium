@@ -1,17 +1,29 @@
 package net.junedev.viridium;
 
-import java.util.function.Function;
-
 import net.junedev.viridium.blocks.sets.WoodBlockSet;
-import net.junedev.viridium.blocks.sets.large_tree.*;
+import net.junedev.viridium.blocks.sets.large_tree.AmericanChestnutBlockSet;
+import net.junedev.viridium.blocks.sets.large_tree.BurntLeavesTreeBlockSet;
+import net.junedev.viridium.blocks.sets.large_tree.DriftwoodBlockSet;
+import net.junedev.viridium.blocks.sets.large_tree.LargeTreeBlockSet;
+import net.junedev.viridium.blocks.sets.large_tree.PalmTreeBlockSet;
+import net.junedev.viridium.blocks.sets.large_tree.RubberTreeBlockSet;
+import net.junedev.viridium.blocks.sets.large_tree.WeepingWillowBlockSet;
 import net.junedev.viridium.blocks.sets.small_tree.SmallTreeBlockSet;
 import net.junedev.viridium.blocks.vanilike.BaseSeedling;
 import net.junedev.viridium.items.BaseSeed;
 import net.junedev.viridium.plants.PlantCategory;
 import net.junedev.viridium.plants.PlantRegistry;
 import net.junedev.viridium.plants.PlantType;
-import net.junedev.viridium.plants.forms.*;
+import net.junedev.viridium.plants.forms.BushForm;
+import net.junedev.viridium.plants.forms.FernForm;
+import net.junedev.viridium.plants.forms.FlowerForm;
+import net.junedev.viridium.plants.forms.GroundCoverForm;
+import net.junedev.viridium.plants.forms.SmallGrassForm;
+import net.junedev.viridium.plants.forms.TallPlantForm;
+import net.junedev.viridium.plants.forms.WoodSetForm;
 import net.minecraft.block.Block;
+
+import java.util.function.Function;
 
 public final class ViriPlants {
 
