@@ -1,6 +1,9 @@
 package net.junedev.viridium.blocks.sets;
 
-import cpw.mods.fml.common.registry.GameRegistry;
+import java.util.List;
+import java.util.function.BiFunction;
+import java.util.function.Supplier;
+
 import net.junedev.viridium.Viridium;
 import net.junedev.viridium.blocks.vanilike.BaseLeaves;
 import net.junedev.viridium.blocks.vanilike.BaseSaplingBlock;
@@ -10,9 +13,7 @@ import net.minecraft.block.Block;
 import net.minecraft.init.Blocks;
 import net.minecraft.item.Item;
 
-import java.util.List;
-import java.util.function.BiFunction;
-import java.util.function.Supplier;
+import cpw.mods.fml.common.registry.GameRegistry;
 
 public abstract class TreeBlockSet extends WoodBlockSet {
 

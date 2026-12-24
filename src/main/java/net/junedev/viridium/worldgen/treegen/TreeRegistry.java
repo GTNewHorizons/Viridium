@@ -1,17 +1,17 @@
 package net.junedev.viridium.worldgen.treegen;
 
-import net.junedev.viridium.ViriPlants;
-import net.junedev.viridium.blocks.sets.TreeBlockSet;
-import net.junedev.viridium.worldgen.SoilType;
-import net.minecraft.block.Block;
-import net.minecraft.world.gen.feature.WorldGenerator;
-
 import java.util.EnumMap;
 import java.util.EnumSet;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
 import java.util.function.Function;
+
+import net.junedev.viridium.ViriPlants;
+import net.junedev.viridium.blocks.sets.TreeBlockSet;
+import net.junedev.viridium.worldgen.SoilType;
+import net.minecraft.block.Block;
+import net.minecraft.world.gen.feature.WorldGenerator;
 
 public final class TreeRegistry {
 

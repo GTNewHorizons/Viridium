@@ -1,6 +1,10 @@
 package net.junedev.viridium.blocks.sets;
 
-import cpw.mods.fml.common.registry.GameRegistry;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+import java.util.function.Supplier;
+
 import net.junedev.viridium.blocks.vanilike.BaseBark;
 import net.junedev.viridium.blocks.vanilike.BaseFence;
 import net.junedev.viridium.blocks.vanilike.BaseFenceGate;
@@ -10,10 +14,7 @@ import net.junedev.viridium.blocks.vanilike.BaseStairs;
 import net.junedev.viridium.items.BaseSlabItem;
 import net.minecraft.block.Block;
 
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
-import java.util.function.Supplier;
+import cpw.mods.fml.common.registry.GameRegistry;
 
 public abstract class WoodBlockSet {
 

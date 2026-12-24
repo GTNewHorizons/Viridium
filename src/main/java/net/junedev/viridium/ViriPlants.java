@@ -1,5 +1,7 @@
 package net.junedev.viridium;
 
+import java.util.function.Function;
+
 import net.junedev.viridium.blocks.sets.WoodBlockSet;
 import net.junedev.viridium.blocks.sets.large_tree.AmericanChestnutBlockSet;
 import net.junedev.viridium.blocks.sets.large_tree.BurntLeavesTreeBlockSet;
@@ -22,8 +24,6 @@ import net.junedev.viridium.plants.forms.SmallGrassForm;
 import net.junedev.viridium.plants.forms.TallPlantForm;
 import net.junedev.viridium.plants.forms.WoodSetForm;
 import net.minecraft.block.Block;
-
-import java.util.function.Function;
 
 public final class ViriPlants {
 
