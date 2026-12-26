@@ -2,15 +2,14 @@ package net.junedev.viridium;
 
 import java.util.function.Function;
 
-import net.junedev.viridium.blocks.sets.LargeWoodBlockSet;
 import net.junedev.viridium.blocks.sets.WoodBlockSet;
 import net.junedev.viridium.blocks.sets.large_tree.AmericanChestnutBlockSet;
 import net.junedev.viridium.blocks.sets.large_tree.BurntLeavesTreeBlockSet;
+import net.junedev.viridium.blocks.sets.large_tree.DriftwoodBlockSet;
 import net.junedev.viridium.blocks.sets.large_tree.LargeTreeBlockSet;
 import net.junedev.viridium.blocks.sets.large_tree.PalmTreeBlockSet;
 import net.junedev.viridium.blocks.sets.large_tree.RubberTreeBlockSet;
 import net.junedev.viridium.blocks.sets.large_tree.WeepingWillowBlockSet;
-import net.junedev.viridium.blocks.sets.large_tree.WhitePoplarBlockSet;
 import net.junedev.viridium.blocks.sets.small_tree.SmallTreeBlockSet;
 import net.junedev.viridium.blocks.vanilike.BaseSeedling;
 import net.junedev.viridium.items.BaseSeed;
@@ -445,7 +444,7 @@ public final class ViriPlants {
     public static final PlantType<LargeTreeBlockSet> COOLIBAH = largeTree("coolibah");
     public static final PlantType<LargeTreeBlockSet> DAHURIAN_LARCH = largeTreeCone("dahurian_larch");
     public static final PlantType<LargeTreeBlockSet> DRAGONS_BLOOD = largeTree("dragons_blood");
-    public static final PlantType<LargeWoodBlockSet> DRIFTWOOD = wood("driftwood", LargeWoodBlockSet::new);
+    public static final PlantType<DriftwoodBlockSet> DRIFTWOOD = wood("driftwood", DriftwoodBlockSet::new);
     public static final PlantType<LargeTreeBlockSet> EBONY = largeTree("ebony");
     public static final PlantType<BurntLeavesTreeBlockSet> GIANT_SEQUOIA = largeTree(
         "giant_sequoia",
@@ -480,9 +479,7 @@ public final class ViriPlants {
     public static final PlantType<WeepingWillowBlockSet> WEEPING_WILLOW = largeTree(
         "weeping_willow",
         WeepingWillowBlockSet::new);
-    public static final PlantType<WhitePoplarBlockSet> WHITE_POPLAR = largeTree(
-        "white_poplar",
-        WhitePoplarBlockSet::new);
+    public static final PlantType<LargeTreeBlockSet> WHITE_POPLAR = largeTree("white_poplar");
     public static final PlantType<LargeTreeBlockSet> YEW = largeTree("yew");
 
     // ===== Helpers =====
@@ -579,7 +576,7 @@ public final class ViriPlants {
         return largeTree(registryName, LargeTreeBlockSet::nutBlockSet);
     }
 
-    private static <S extends LargeWoodBlockSet> PlantType<S> largeTree(String registryName,
+    private static <S extends LargeTreeBlockSet> PlantType<S> largeTree(String registryName,
         Function<String, S> blockSetFactory) {
         return woodSet(registryName, PlantCategory.LARGE_TREE, blockSetFactory);
     }

@@ -8,7 +8,7 @@ import java.util.Objects;
 import java.util.function.Function;
 
 import net.junedev.viridium.ViriPlants;
-import net.junedev.viridium.blocks.sets.WoodBlockSet;
+import net.junedev.viridium.blocks.sets.TreeBlockSet;
 import net.junedev.viridium.worldgen.SoilType;
 import net.minecraft.block.Block;
 import net.minecraft.world.gen.feature.WorldGenerator;
@@ -67,19 +67,19 @@ public final class TreeRegistry {
     }
 
     // Create a new generator for each tree to avoid reusing state from previous generations
-    public static WorldGenerator createLargeGenerator(String treeId, WoodBlockSet blockSet, boolean notifiesNeighbors) {
+    public static WorldGenerator createLargeGenerator(String treeId, TreeBlockSet blockSet, boolean notifiesNeighbors) {
         TreeType tree = TREES.get(treeId);
         return tree == null ? createDefaultLargeGenerator(blockSet, notifiesNeighbors)
             : configureSoil(tree.defaultFactory.apply(notifiesNeighbors), tree);
     }
 
-    public static WorldGenerator createSmallGenerator(String treeId, WoodBlockSet blockSet, boolean notifiesNeighbors) {
+    public static WorldGenerator createSmallGenerator(String treeId, TreeBlockSet blockSet, boolean notifiesNeighbors) {
         TreeType tree = TREES.get(treeId);
         return tree == null ? createDefaultLargeGenerator(blockSet, notifiesNeighbors)
             : configureSoil(tree.defaultFactory.apply(notifiesNeighbors), tree);
     }
 
-    public static WorldGenerator createLargeGenerator(String treeId, WoodBlockSet blockSet, SaplingLayout layout,
+    public static WorldGenerator createLargeGenerator(String treeId, TreeBlockSet blockSet, SaplingLayout layout,
         boolean notifiesNeighbors) {
         TreeType tree = TREES.get(treeId);
         return tree == null ? createDefaultLargeGenerator(blockSet, notifiesNeighbors)
@@ -89,7 +89,7 @@ public final class TreeRegistry {
                 tree);
     }
 
-    public static WorldGenerator createSmallGenerator(String treeId, WoodBlockSet blockSet, SaplingLayout layout,
+    public static WorldGenerator createSmallGenerator(String treeId, TreeBlockSet blockSet, SaplingLayout layout,
         boolean notifiesNeighbors) {
         TreeType tree = TREES.get(treeId);
         return tree == null ? createDefaultSmallGenerator(blockSet, notifiesNeighbors)
@@ -99,7 +99,7 @@ public final class TreeRegistry {
                 tree);
     }
 
-    public static WorldGenerator createSeedlingGenerator(String treeId, WoodBlockSet blockSet, SaplingLayout layout,
+    public static WorldGenerator createSeedlingGenerator(String treeId, TreeBlockSet blockSet, SaplingLayout layout,
         boolean notifiesNeighbors) {
         TreeType tree = TREES.get(treeId);
         return tree == null ? createSeedlingGenerator(blockSet, notifiesNeighbors)
@@ -114,15 +114,16 @@ public final class TreeRegistry {
         return tree != null && tree.layoutFactories.containsKey(layout);
     }
 
-    private static WorldGenerator createDefaultLargeGenerator(WoodBlockSet blockSet, boolean notifiesNeighbors) {
-        return new LargeDeciduousTreeGen(notifiesNeighbors, blockSet, "", 8, 4, 0.30D, 2, 4, 8, 6);
+    private static WorldGenerator createDefaultLargeGenerator(TreeBlockSet blockSet, boolean notifiesNeighbors) {
+        return new DeciduousTreeGen(notifiesNeighbors, blockSet, 8, 4, 0.30D, 2, 4, 8, 6);
     }
 
-    private static WorldGenerator createDefaultSmallGenerator(WoodBlockSet blockSet, boolean notifiesNeighbors) {
-        return new SmallDeciduousTreeGen(notifiesNeighbors, blockSet, "", 8, 4, 0.30D, 2, 4, 8, 6);
+    // TODO create the small tree generator
+    private static WorldGenerator createDefaultSmallGenerator(TreeBlockSet blockSet, boolean notifiesNeighbors) {
+        return new DeciduousTreeGen(notifiesNeighbors, blockSet, 8, 4, 0.30D, 2, 4, 8, 6);
     }
 
-    private static WorldGenerator createSeedlingGenerator(WoodBlockSet blockSet, boolean notifiesNeighbors) {
+    private static WorldGenerator createSeedlingGenerator(TreeBlockSet blockSet, boolean notifiesNeighbors) {
         return new SeedlingTreeGen(notifiesNeighbors, blockSet);
     }
 
@@ -132,10 +133,16 @@ public final class TreeRegistry {
     }
 
     private static WorldGenerator configureSoil(WorldGenerator generator, TreeType tree) {
-        if (generator instanceof LargeTreeWorldGenBase treeGenerator) {
+        if (generator instanceof TreeWorldgenBase treeGenerator) {
             treeGenerator.setSoils(tree.soils);
         }
         return generator;
+    }
+
+    @FunctionalInterface
+    public interface TreeGenerator {
+
+        WorldGenerator get(String treeId, TreeBlockSet blockSet, SaplingLayout layout, boolean notifiesNeighbors);
     }
 
     public static final class TreeType {
