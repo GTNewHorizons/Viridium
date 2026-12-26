@@ -19,6 +19,10 @@ public enum ViridiumMixins implements IMixins {
 
     VIDEO_SETTINGS_PAGE(new MixinBuilder("Viridium page in Angelica's video settings")
         .addClientMixins("angelica.MixinReeseSodiumVideoOptionsScreen_ViridiumPage")
+        .setPhase(Phase.EARLY)),
+
+    WATER_DEPTH_RANGE(new MixinBuilder("Lets the water tint see 8 blocks below a chunk section")
+        .addClientMixins("angelica.MixinWorldSlice_WaterDepth")
         .setPhase(Phase.EARLY));
 
     private final MixinBuilder builder;

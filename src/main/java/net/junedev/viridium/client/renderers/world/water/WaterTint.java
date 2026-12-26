@@ -1,12 +1,12 @@
 package net.junedev.viridium.client.renderers.world.water;
 
-import static net.junedev.viridium.client.renderers.utils.RenderingUtils.lerp;
-import static net.junedev.viridium.client.renderers.utils.RenderingUtils.smoothstep01;
-
 import net.junedev.viridium.client.renderers.world.water.profiles.WaterProfile;
 import net.junedev.viridium.client.renderers.world.water.profiles.WaterProfileHandler;
 import net.minecraft.block.material.Material;
 import net.minecraft.world.IBlockAccess;
+
+import static net.junedev.viridium.client.renderers.utils.RenderingUtils.lerp;
+import static net.junedev.viridium.client.renderers.utils.RenderingUtils.smoothstep01;
 
 /** Depth-dependent water tint and shore brightening. Called during chunk meshing (worker threads!). */
 public final class WaterTint {
@@ -19,22 +19,29 @@ public final class WaterTint {
     public WaterTint() {}
 
     public static int apply(int original, IBlockAccess world, int x, int y, int z) {
+        if (isSurroundedByWater(world, x, y, z)) {
+            return original;
+        }
+
         WaterProfile currentProfile = WaterProfileHandler.blendedAt(world, x, y, z, biomeBlendRadius);
         int range = Math.max(2, Math.min(MAX_DEPTH, (int) currentProfile.depthRange));
 
-        // Depth
-        boolean isSurface = world.getBlock(x, y + 1, z)
-            .getMaterial() != Material.water;
-        float avg = isSurface ? smoothedDepth(world, x, y, z, range) : columnDepth(world, x, y, z, range);
-        float t = smoothstep01((avg - 1.0F) / (range - 1));
-
-        // Shore
+        boolean isFlowing = world.getBlockMetadata(x, y, z) != 0;
+        float t = 0.0F;
         float shore = 0.0F;
-        if (isSurface && currentProfile.shoreRange > 0) {
-            int dist = distanceToShore(world, x, y, z, currentProfile.shoreRange);
-            if (dist > 0) {
-                float near = 1.0F - (dist - 1) / (float) currentProfile.shoreRange;
-                shore = currentProfile.shoreBrightness * near * near * (1.0F - t);
+
+        if (!isFlowing) {
+            boolean isSurface = world.getBlock(x, y + 1, z)
+                .getMaterial() != Material.water;
+            float averageDepth = isSurface ? smoothedDepth(world, x, y, z, range) : columnDepth(world, x, y, z, range);
+            t = smoothstep01((averageDepth - 1.0F) / (range - 1));
+
+            if (isSurface && currentProfile.shoreRange > 0) {
+                int dist = distanceToShore(world, x, y, z, currentProfile.shoreRange);
+                if (dist > 0) {
+                    float near = 1.0F - (dist - 1) / (float) currentProfile.shoreRange;
+                    shore = currentProfile.shoreBrightness * near * near * (1.0F - t);
+                }
             }
         }
 
@@ -107,5 +114,18 @@ public final class WaterTint {
             depth++;
         }
         return depth;
+    }
+
+    private static boolean isSurroundedByWater(IBlockAccess world, int x, int y, int z) {
+        return isWater(world, x, y + 1, z) && isWater(world, x, y - 1, z)
+            && isWater(world, x + 1, y, z)
+            && isWater(world, x - 1, y, z)
+            && isWater(world, x, y, z + 1)
+            && isWater(world, x, y, z - 1);
+    }
+
+    private static boolean isWater(IBlockAccess world, int x, int y, int z) {
+        return world.getBlock(x, y, z)
+            .getMaterial() == Material.water;
     }
 }
