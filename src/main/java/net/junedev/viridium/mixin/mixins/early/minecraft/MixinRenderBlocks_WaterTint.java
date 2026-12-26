@@ -1,8 +1,5 @@
 package net.junedev.viridium.mixin.mixins.early.minecraft;
 
-import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
-import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
-import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import net.junedev.viridium.client.config.RenderState;
 import net.junedev.viridium.client.renderers.world.water.WaterTint;
 import net.junedev.viridium.client.textures.WaterIcons;
@@ -11,8 +8,13 @@ import net.minecraft.block.material.Material;
 import net.minecraft.client.renderer.RenderBlocks;
 import net.minecraft.util.IIcon;
 import net.minecraft.world.IBlockAccess;
+
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
+
+import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 
 @Mixin(RenderBlocks.class)
 public abstract class MixinRenderBlocks_WaterTint {
@@ -32,10 +34,9 @@ public abstract class MixinRenderBlocks_WaterTint {
 
     @ModifyExpressionValue(
         method = "renderBlockLiquid",
-        at = {
-            @At(
-                value = "INVOKE",
-                target = "Lnet/minecraft/client/renderer/RenderBlocks;getBlockIconFromSideAndMetadata(Lnet/minecraft/block/Block;II)Lnet/minecraft/util/IIcon;"),
+        at = { @At(
+            value = "INVOKE",
+            target = "Lnet/minecraft/client/renderer/RenderBlocks;getBlockIconFromSideAndMetadata(Lnet/minecraft/block/Block;II)Lnet/minecraft/util/IIcon;"),
             @At(
                 value = "INVOKE",
                 target = "Lnet/minecraft/client/renderer/RenderBlocks;getBlockIconFromSide(Lnet/minecraft/block/Block;I)Lnet/minecraft/util/IIcon;") })
