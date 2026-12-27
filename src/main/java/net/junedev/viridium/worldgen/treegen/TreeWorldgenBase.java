@@ -244,11 +244,10 @@ public abstract class TreeWorldgenBase extends WorldGenAbstractTree {
         int dy = end[1] - start[1];
         int dz = end[2] - start[2];
 
-        // Number of steps = length of the longest axis
-        int steps = Math.max(Math.abs(dx), Math.max(Math.abs(dy), Math.abs(dz)));
+        int longestAxisLength = Math.max(Math.abs(dx), Math.max(Math.abs(dy), Math.abs(dz)));
 
-        for (int i = 0; i <= steps; i++) {
-            double t = (steps == 0) ? 0 : (double) i / steps;
+        for (int i = 0; i <= longestAxisLength; i++) {
+            double t = (longestAxisLength == 0) ? 0 : (double) i / longestAxisLength;
             int x = (int) Math.round(start[0] + dx * t);
             int y = (int) Math.round(start[1] + dy * t);
             int z = (int) Math.round(start[2] + dz * t);
@@ -258,23 +257,29 @@ public abstract class TreeWorldgenBase extends WorldGenAbstractTree {
         return true;
     }
 
-    public void placeBlockLine(int[] start, int[] end, Block logBlock, World world) {
+    public void placeBlockLine(Random rand, int[] start, int[] end, Block logBlock, World world) {
         if (start.length != 3 || end.length != 3) return;
 
         int dx = end[0] - start[0];
         int dy = end[1] - start[1];
         int dz = end[2] - start[2];
 
-        // Number of steps = length of the longest axis
-        int steps = Math.max(Math.abs(dx), Math.max(Math.abs(dy), Math.abs(dz)));
+        int longestAxisLength = Math.max(Math.abs(dx), Math.max(Math.abs(dy), Math.abs(dz)));
 
-        for (int i = 0; i <= steps; i++) {
-            double t = (steps == 0) ? 0 : (double) i / steps;
+        int[] options = new int[3];
+        int count = 0;
+
+        if (Math.abs(dy) == longestAxisLength) options[count++] = 0;
+        if (Math.abs(dx) == longestAxisLength) options[count++] = 4;
+        if (Math.abs(dz) == longestAxisLength) options[count++] = 8;
+
+        for (int i = 0; i <= longestAxisLength; i++) {
+            double t = (longestAxisLength == 0) ? 0 : (double) i / longestAxisLength;
             int x = (int) Math.round(start[0] + dx * t);
             int y = (int) Math.round(start[1] + dy * t);
             int z = (int) Math.round(start[2] + dz * t);
-            if (world.isAirBlock(x, y, z)) setBlockAndNotifyAdequately(world, x, y, z, logBlock, 1 | 8);
-            // TODO: Placeholder 1
+            if (world.isAirBlock(x, y, z))
+                setBlockAndNotifyAdequately(world, x, y, z, logBlock, options[rand.nextInt(count)]);
         }
     }
 

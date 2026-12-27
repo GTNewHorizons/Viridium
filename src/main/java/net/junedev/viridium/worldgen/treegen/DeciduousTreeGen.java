@@ -162,7 +162,7 @@ public class DeciduousTreeGen extends TreeWorldgenBase {
             branches.add(node);
 
             // Generate the branch
-            placeBlockLine(start, node, blockSet.log, world);
+            placeBlockLine(rand, start, node, blockSet.log, world);
         }
 
         generateAllFoliage(world, rand, x, y, z, height, radius, branches);
@@ -304,7 +304,7 @@ public class DeciduousTreeGen extends TreeWorldgenBase {
             }
 
             // Place the branch
-            placeBlockLine(start, end, blockSet.log, world);
+            placeBlockLine(rand, start, end, blockSet.log, world);
 
             // Add the branch end for leaf generation
             branches.add(new int[] { end[0], end[1], end[2] });
