@@ -6,7 +6,7 @@ import java.util.Random;
 
 import net.junedev.viridium.Viridium;
 import net.junedev.viridium.blocks.IBlockScientificName;
-import net.junedev.viridium.blocks.sets.WoodBlockSet;
+import net.junedev.viridium.blocks.sets.TreeBlockSet;
 import net.junedev.viridium.items.ScientificNameRegistry;
 import net.junedev.viridium.worldgen.treegen.SaplingLayout;
 import net.junedev.viridium.worldgen.treegen.TreeRegistry;
@@ -14,7 +14,6 @@ import net.minecraft.block.Block;
 import net.minecraft.block.BlockSapling;
 import net.minecraft.client.renderer.texture.IIconRegister;
 import net.minecraft.creativetab.CreativeTabs;
-import net.minecraft.init.Blocks;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.IIcon;
@@ -26,19 +25,23 @@ import cpw.mods.fml.relauncher.SideOnly;
 
 public class BaseSaplingBlock extends BlockSapling implements IBlockScientificName {
 
+    protected final TreeRegistry.TreeGenerator treeGenerator;
     protected final String treeId;
-    protected final WoodBlockSet blockSet;
-    private final String leafVariant;
+    protected final TreeBlockSet blockSet;
 
-    public BaseSaplingBlock(String treeId, WoodBlockSet blockSet) {
-        this(treeId, blockSet, "yellow");
+    public static BaseSaplingBlock createLargeTreeSapling(String treeId, TreeBlockSet blockSet) {
+        return new BaseSaplingBlock(treeId, blockSet, TreeRegistry::createLargeGenerator);
     }
 
-    public BaseSaplingBlock(String treeId, WoodBlockSet blockSet, String leafVariant) {
+    public static BaseSaplingBlock createSmallTreeSapling(String treeId, TreeBlockSet blockSet) {
+        return new BaseSaplingBlock(treeId, blockSet, TreeRegistry::createSmallGenerator);
+    }
+
+    protected BaseSaplingBlock(String treeId, TreeBlockSet blockSet, TreeRegistry.TreeGenerator treeGenerator) {
         super();
         this.treeId = Objects.requireNonNull(treeId, "treeId");
         this.blockSet = Objects.requireNonNull(blockSet, "blockSet");
-        this.leafVariant = Objects.requireNonNull(leafVariant, "leafVariant");
+        this.treeGenerator = treeGenerator;
         this.setCreativeTab(Viridium.VTab);
         this.setStepSound(soundTypeGrass);
     }
@@ -79,16 +82,13 @@ public class BaseSaplingBlock extends BlockSapling implements IBlockScientificNa
             if (!canBlockStay(world, match.originX() + offset.x(), y, match.originZ() + offset.z())) return;
         }
 
-        WorldGenerator generator = TreeRegistry.createLargeGenerator(treeId, blockSet, match.layout(), true);
+        WorldGenerator generator = treeGenerator.get(treeId, blockSet, match.layout(), true);
 
         // We store the blocks data and remove them for the generation check
         int[] metadata = new int[offsets.size()];
         for (int i = 0; i < offsets.size(); i++) {
             SaplingLayout.Offset offset = offsets.get(i);
             metadata[i] = world.getBlockMetadata(match.originX() + offset.x(), y, match.originZ() + offset.z());
-        }
-        for (SaplingLayout.Offset offset : offsets) {
-            world.setBlock(match.originX() + offset.x(), y, match.originZ() + offset.z(), Blocks.air, 0, 4);
         }
 
         if (!generator.generate(world, rand, match.originX(), y, match.originZ())) {
@@ -100,7 +100,7 @@ public class BaseSaplingBlock extends BlockSapling implements IBlockScientificNa
         }
     }
 
-    private SaplingLayout.Match findLayout(World world, int x, int y, int z) {
+    protected SaplingLayout.Match findLayout(World world, int x, int y, int z) {
         for (SaplingLayout layout : SaplingLayout.largestFirst()) {
             if (!TreeRegistry.hasLayout(treeId, layout)) continue;
 
@@ -128,7 +128,7 @@ public class BaseSaplingBlock extends BlockSapling implements IBlockScientificNa
         return treeId;
     }
 
-    public WoodBlockSet getBlockSet() {
+    public TreeBlockSet getBlockSet() {
         return blockSet;
     }
 
