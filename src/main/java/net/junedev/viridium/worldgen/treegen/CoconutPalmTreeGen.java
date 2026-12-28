@@ -3,39 +3,26 @@ package net.junedev.viridium.worldgen.treegen;
 import java.util.EnumSet;
 import java.util.Random;
 
-import net.junedev.viridium.blocks.sets.WoodBlockSet;
-import net.junedev.viridium.blocks.sets.large_tree.LargeTreeBlockSet;
+import net.junedev.viridium.blocks.sets.TreeBlockSet;
 import net.junedev.viridium.worldgen.SoilType;
 import net.minecraft.block.Block;
 import net.minecraft.world.World;
 
-public class CoconutPalmTreeGen extends LargeTreeWorldGenBase {
+public class CoconutPalmTreeGen extends TreeWorldgenBase {
 
-    public Block leafBlock;
-    public Block trunkBlock;
+    public final int[] dirs;
+    public final int randX;
+    public final int randZ;
 
-    public int[] dirs;
-    public int randX;
-    public int randZ;
-
-    public CoconutPalmTreeGen(boolean par1, WoodBlockSet blockSet) {
-        super(par1);
+    public CoconutPalmTreeGen(boolean par1, TreeBlockSet blockSet) {
+        super(par1, blockSet, SaplingLayout.SINGLE);
         setSoils(EnumSet.of(SoilType.GENERIC, SoilType.SAND));
 
-        // Cast to a valid type and throw exception if blockSet could not be cast
-        if (blockSet instanceof LargeTreeBlockSet tree) {
-            this.leafBlock = tree.leaves;
-            this.trunkBlock = tree.log;
-        } else {
-            throw new IllegalArgumentException("Tree generation requires a tree block set");
-        }
-
         this.dirs = new int[] { -1, 0, 1 };
-        this.randX = new Random().nextInt(dirs.length);
         this.randZ = new Random().nextInt(dirs.length);
-        if (this.randX == 1 && this.randZ == 1) {
-            this.randX = 2;
-        }
+
+        int randXCandidate = new Random().nextInt(dirs.length);
+        this.randX = randXCandidate == 1 && this.randZ == 1 ? 2 : randXCandidate; // prevent a disconnected trunk
     }
 
     // Store the last seed that was used to generate a tree
@@ -46,10 +33,14 @@ public class CoconutPalmTreeGen extends LargeTreeWorldGenBase {
         // Store the seed
         lastSeed = rand.nextLong();
 
-        // Make sure the tree can generate
-        if (!checkTree(world, new Random(lastSeed), x, y, z)) return false;
+        int variance = rand.nextInt(trunkHeightVariance);
+        final int height = variance + baseTrunkHeight;
+        final double radius = leafCanopyWidth / 2.0D;
 
-        return generateTree(world, new Random(lastSeed), x, y, z);
+        // Make sure the tree can generate
+        if (!checkTree(world, new Random(lastSeed), x, y, z, height, radius)) return false;
+
+        return generateTree(world, new Random(lastSeed), x, y, z, variance, height, radius);
     }
 
     // Variables to control the generation
@@ -58,34 +49,11 @@ public class CoconutPalmTreeGen extends LargeTreeWorldGenBase {
     public static final int trunkCurveBaseHeight = 3;
     public static final int leafCanopyWidth = 5; // How many blocks will this tree cover
 
-    static int last = 0;
-
-    private boolean checkTree(World world, Random rand, int x, int y, int z) {
-        final int height = rand.nextInt(trunkHeightVariance) + baseTrunkHeight;
-        final double radius = leafCanopyWidth / 2.0D;
-        final int chunkCheck = (int) Math.ceil(radius) + 5;
-
-        // Make sure that a tree can grow on the soil (Currently dirt/sand)
-        if (!hasValidSoil(world, x, y, z, SaplingLayout.SINGLE)) return false;
-
-        // make sure that we have room to grow the tree
-        if (y >= 256 - height - 4) return false;
-
-        // Make sure that the tree can fit in the world
-        if (y < 1 || y + height + 4 > 256) return false;
-
-        // Make sure that all the needed chunks are loaded
-        if (!world.checkChunksExist(
-            x - chunkCheck,
-            y - chunkCheck,
-            z - chunkCheck,
-            x + chunkCheck,
-            y + chunkCheck,
-            z + chunkCheck)) return false;
-
+    @Override
+    boolean checkTreeShape(World world, Random rand, int x, int y, int z, int height, double radius) {
         // Draw the main trunk
-        if (!check1x1Trunk(x, y, z, trunkCurveBaseHeight, this.trunkBlock, world)) return false;
-        if (!checkCanopy(
+        if (!check1x1Trunk(x, y, z, trunkCurveBaseHeight, blockSet.log, world)) return false;
+        return checkCanopy(
             world,
             x,
             2 * this.dirs[this.randX],
@@ -93,34 +61,11 @@ public class CoconutPalmTreeGen extends LargeTreeWorldGenBase {
             z,
             2 * this.dirs[this.randZ],
             radius,
-            height)) return false;
-
-        return true;
+            height);
     }
 
-    private boolean generateTree(World world, Random rand, int x, int y, int z) {
-        int variance = rand.nextInt(trunkHeightVariance);
-        final int height = variance + baseTrunkHeight + trunkCurveBaseHeight;
-        final double radius = leafCanopyWidth / 2.0D;
-        final int chunkCheck = (int) Math.ceil(radius) + 1;
-
-        // Make sure that a tree can grow on the soil
-        if (!hasValidSoil(world, x, y, z, SaplingLayout.SINGLE)) return false;
-
-        // make sure that we have room to grow the tree
-        if (y >= 256 - height - 4) return false;
-
-        // Make sure that the tree can fit in the world
-        if (y < 1 || y + height + 4 > 256) return false;
-
-        // Make sure that all the needed chunks are loaded
-        if (!world.checkChunksExist(
-            x - chunkCheck,
-            y - chunkCheck,
-            z - chunkCheck,
-            x + chunkCheck,
-            y + chunkCheck,
-            z + chunkCheck)) return false;
+    private boolean generateTree(World world, Random rand, int x, int y, int z, int variance, int height,
+        double radius) {
 
         // Draw the main trunk
         if (placeTrunkBase(
@@ -132,7 +77,7 @@ public class CoconutPalmTreeGen extends LargeTreeWorldGenBase {
             trunkCurveBaseHeight,
             baseTrunkHeight,
             variance,
-            this.trunkBlock,
+            blockSet.log,
             world)) {
             generateCanopy(
                 world,
@@ -144,7 +89,7 @@ public class CoconutPalmTreeGen extends LargeTreeWorldGenBase {
                 2 * (this.dirs[this.randZ]),
                 radius,
                 height,
-                this.leafBlock);
+                blockSet.leaves);
 
             return true;
         }
@@ -165,99 +110,80 @@ public class CoconutPalmTreeGen extends LargeTreeWorldGenBase {
 
     public void generateCanopy(World world, Random rand, int x, int offsetX, int y, int z, int offsetZ, double radius,
         int height, Block leafBlock) {
-        int layers = 3;
-        for (int y1 = (int) y, layer = 0; layer <= layers; layer++, y1++) {
-            switch (layer) {
-                case 0:
-                    setLeafBlock(world, (x + offsetX + 4), y1, (z + offsetZ), leafBlock);
-                    setLeafBlock(world, (x + offsetX + 2), y1, (z + offsetZ + 1), leafBlock);
-                    setLeafBlock(world, (x + offsetX + 1), y1, (z + offsetZ + 2), leafBlock);
+        int x1 = x + offsetX;
+        int y1 = y;
+        int z1 = z + offsetZ;
 
-                    setLeafBlock(world, (x + offsetX - 4), y1, (z + offsetZ), leafBlock);
-                    setLeafBlock(world, (x + offsetX - 2), y1, (z + offsetZ + 1), leafBlock);
-                    setLeafBlock(world, (x + offsetX - 1), y1, (z + offsetZ + 2), leafBlock);
+        setLeafBlock(world, x1 + 4, y1, z1, leafBlock);
+        setLeafBlock(world, x1 + 2, y1, z1 + 1, leafBlock);
+        setLeafBlock(world, x1 + 1, y1, z1 + 2, leafBlock);
 
-                    setLeafBlock(world, (x + offsetX), y1, (z + offsetZ + 4), leafBlock);
-                    setLeafBlock(world, (x + offsetX + 2), y1, (z + offsetZ - 1), leafBlock);
-                    setLeafBlock(world, (x + offsetX + 1), y1, (z + offsetZ - 2), leafBlock);
+        setLeafBlock(world, x1 - 4, y1, z1, leafBlock);
+        setLeafBlock(world, x1 - 2, y1, z1 + 1, leafBlock);
+        setLeafBlock(world, x1 - 1, y1, z1 + 2, leafBlock);
 
-                    setLeafBlock(world, (x + offsetX), y1, (z + offsetZ - 4), leafBlock);
-                    setLeafBlock(world, (x + offsetX - 2), y1, (z + offsetZ - 1), leafBlock);
-                    setLeafBlock(world, (x + offsetX - 1), y1, (z + offsetZ - 2), leafBlock);
-                    continue;
-                case 1:
-                    generateCanopyLayer(
-                        world,
-                        rand,
-                        (x + offsetX),
-                        y1,
-                        (z + offsetZ),
-                        radius * Math.cos((layer) / (height / 1.3)),
-                        leafBlock);
-                    setLeafBlock(world, (x + offsetX + 3), y1, (z + offsetZ), leafBlock);
-                    setLeafBlock(world, (x + offsetX + 4), y1, (z + offsetZ), leafBlock);
+        setLeafBlock(world, x1, y1, z1 + 4, leafBlock);
+        setLeafBlock(world, x1 + 2, y1, z1 - 1, leafBlock);
+        setLeafBlock(world, x1 + 1, y1, z1 - 2, leafBlock);
 
-                    setLeafBlock(world, (x + offsetX - 3), y1, (z + offsetZ), leafBlock);
-                    setLeafBlock(world, (x + offsetX - 4), y1, (z + offsetZ), leafBlock);
+        setLeafBlock(world, x1, y1, z1 - 4, leafBlock);
+        setLeafBlock(world, x1 - 2, y1, z1 - 1, leafBlock);
+        setLeafBlock(world, x1 - 1, y1, z1 - 2, leafBlock);
 
-                    setLeafBlock(world, (x + offsetX), y1, (z + offsetZ + 3), leafBlock);
-                    setLeafBlock(world, (x + offsetX), y1, (z + offsetZ + 4), leafBlock);
+        y1++;
 
-                    setLeafBlock(world, (x + offsetX), y1, (z + offsetZ - 3), leafBlock);
-                    setLeafBlock(world, (x + offsetX), y1, (z + offsetZ - 4), leafBlock);
-                    continue;
-                case 2:
-                    generateCanopyLayer(
-                        world,
-                        rand,
-                        (x + offsetX),
-                        y1,
-                        (z + offsetZ),
-                        (radius - 1) * Math.cos((layer) / (height / 1.3)),
-                        leafBlock);
-                    setLeafBlock(world, (x + offsetX), y1, (z + offsetZ), leafBlock);
+        generateCanopyLayer(
+            world,
+            rand,
+            x1,
+            y1,
+            z1,
+            radius * Math.cos(1.3 / height), // 1.3 = 1.3 * the current canopy layer (0-indexed)
+            leafBlock);
+        setLeafBlock(world, x1 + 3, y1, z1, leafBlock);
+        setLeafBlock(world, x1 + 4, y1, z1, leafBlock);
 
-                    setLeafBlock(world, (x + offsetX + 2), y1, (z + offsetZ), leafBlock);
-                    setLeafBlock(world, (x + offsetX + 3), y1, (z + offsetZ), leafBlock);
+        setLeafBlock(world, x1 - 3, y1, z1, leafBlock);
+        setLeafBlock(world, x1 - 4, y1, z1, leafBlock);
 
-                    setLeafBlock(world, (x + offsetX - 2), y1, (z + offsetZ), leafBlock);
-                    setLeafBlock(world, (x + offsetX - 3), y1, (z + offsetZ), leafBlock);
+        setLeafBlock(world, x1, y1, z1 + 3, leafBlock);
+        setLeafBlock(world, x1, y1, z1 + 4, leafBlock);
 
-                    setLeafBlock(world, (x + offsetX), y1, (z + offsetZ + 2), leafBlock);
-                    setLeafBlock(world, (x + offsetX), y1, (z + offsetZ + 3), leafBlock);
+        setLeafBlock(world, x1, y1, z1 - 3, leafBlock);
+        setLeafBlock(world, x1, y1, z1 - 4, leafBlock);
 
-                    setLeafBlock(world, (x + offsetX), y1, (z + offsetZ - 2), leafBlock);
-                    setLeafBlock(world, (x + offsetX), y1, (z + offsetZ - 3), leafBlock);
-                    continue;
-                case 3:
-                    setLeafBlock(world, (x + offsetX), y1, (z + offsetZ), leafBlock);
-            }
-        }
+        y1++;
+
+        generateCanopyLayer(
+            world,
+            rand,
+            x1,
+            y1,
+            z1,
+            (radius - 1) * Math.cos(2.6 / height), // 2.6 = 1.3 * the current canopy layer (0-indexed)
+            leafBlock);
+        setLeafBlock(world, x1, y1, z1, leafBlock);
+
+        setLeafBlock(world, x1 + 2, y1, z1, leafBlock);
+        setLeafBlock(world, x1 + 3, y1, z1, leafBlock);
+
+        setLeafBlock(world, x1 - 2, y1, z1, leafBlock);
+        setLeafBlock(world, x1 - 3, y1, z1, leafBlock);
+
+        setLeafBlock(world, x1, y1, z1 + 2, leafBlock);
+        setLeafBlock(world, x1, y1, z1 + 3, leafBlock);
+
+        setLeafBlock(world, x1, y1, z1 - 2, leafBlock);
+        setLeafBlock(world, x1, y1, z1 - 3, leafBlock);
+
+        y1++;
+
+        setLeafBlock(world, x1, y1, z1, leafBlock);
     }
 
     public boolean checkCanopyLayer(World world, double x, double y, double z, double radius) {
         double minDist = 1;
-        double maxDist = radius * radius;
-
-        for (int z1 = (int) -radius; z1 < (radius + 1); z1++) {
-            for (int x1 = (int) -radius; x1 < (radius + 1); x1++) {
-                Block block;
-
-                try {
-                    block = world.getBlock((int) (x1 + x), (int) y, (int) (z1 + z));
-                } catch (Exception e) {
-                    return false;
-                }
-
-                if ((((x1 * x1) + (z1 * z1)) <= maxDist) && (((x1 * x1) + (z1 * z1)) >= minDist)) {
-                    if (block != null && !block.isReplaceable(world, (int) (x1 + x), (int) y, (int) (z1 + z))) {
-                        return false;
-                    }
-                }
-            }
-        }
-
-        return true;
+        return checkCanopyLayer(world, x, (int) y, z, radius, minDist);
     }
 
     public void generateCanopyLayer(World world, Random rand, double x, double y, double z, double radius,
