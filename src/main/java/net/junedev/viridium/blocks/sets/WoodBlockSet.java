@@ -36,7 +36,6 @@ public abstract class WoodBlockSet {
             .setBlockName(name + "_log")
             .setBlockTextureName(getAssetDirectory() + name + "_log");
 
-        // TODO: Change to custom block type?
         bark = new BaseBark().setBlockName(name + "_bark")
             .setBlockTextureName(getAssetDirectory() + name + getBarkTextureSuffix());
 
