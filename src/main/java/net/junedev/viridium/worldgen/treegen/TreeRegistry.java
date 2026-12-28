@@ -103,7 +103,8 @@ public final class TreeRegistry {
         boolean notifiesNeighbors) {
         TreeType tree = TREES.get(treeId);
         return tree == null ? createSeedlingGenerator(blockSet, notifiesNeighbors)
-            : tree.layoutFactories.getOrDefault(layout, tree.defaultFactory).apply(notifiesNeighbors);
+            : tree.layoutFactories.getOrDefault(layout, tree.defaultFactory)
+                .apply(notifiesNeighbors);
     }
 
     public static boolean hasLayout(String treeId, SaplingLayout layout) {
