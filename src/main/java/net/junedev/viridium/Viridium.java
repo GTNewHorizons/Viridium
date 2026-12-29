@@ -2,6 +2,7 @@ package net.junedev.viridium;
 
 import net.junedev.viridium.items.ScientificNameRegistry;
 import net.junedev.viridium.worldgen.treegen.TreeRegistry;
+import net.minecraft.launchwrapper.Launch;
 import net.minecraftforge.common.MinecraftForge;
 
 import org.apache.logging.log4j.LogManager;
@@ -26,6 +27,14 @@ public class Viridium {
     public static final String MOD_ID = "viridium";
     public static final Logger LOGGER = LogManager.getLogger(MOD_ID);
     public static final ViriTab VTab = new ViriTab("VTab");
+
+    public static final boolean IS_DEV_ENV;
+
+    static {
+        // from net.coderbot.iris.Iris in the Angelica repository
+        Object deobfEnv = Launch.blackboard != null ? Launch.blackboard.get("fml.deobfuscatedEnvironment") : null;
+        IS_DEV_ENV = deobfEnv != null && (boolean) deobfEnv;
+    }
 
     @SidedProxy(clientSide = "net.junedev.viridium.ClientProxy", serverSide = "net.junedev.viridium.CommonProxy")
     public static CommonProxy proxy;

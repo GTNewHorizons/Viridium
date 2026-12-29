@@ -678,6 +678,9 @@ tile.weeping_willow_planks_slab.name=Weeping Willow Slab
 tile.white_poplar_planks_slab.name=White Poplar Slab
 tile.yew_planks_slab.name=Yew Slab
 
+# Debug Item
+item.the_magic_wand.name=The Magic Wand
+
 # Settings
 options.viridium.page=Viridium
 options.viridium.custom_sky=Custom Sky
