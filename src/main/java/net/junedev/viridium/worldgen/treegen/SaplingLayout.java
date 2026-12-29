@@ -10,11 +10,17 @@ import net.minecraft.world.World;
 
 public enum SaplingLayout {
 
+    // spotless:off
     SINGLE(new Offset(0, 0)),
-    TWO_BY_TWO(new Offset(0, 0), new Offset(1, 0), new Offset(0, 1), new Offset(1, 1)),
-    FOUR_BY_FOUR_PLUS(new Offset(0, -1), new Offset(1, -1), new Offset(-1, 0), new Offset(0, 0), new Offset(1, 0),
-        new Offset(2, 0), new Offset(-1, 1), new Offset(0, 1), new Offset(1, 1), new Offset(2, 1), new Offset(0, 2),
-        new Offset(1, 2));
+    TWO_BY_TWO(
+        new Offset(0, 0), new Offset(0, 1),
+        new Offset(1, 0), new Offset(1, 1)),
+    FOUR_BY_FOUR_PLUS(
+        new Offset(0, 1), new Offset(0, 2),
+        new Offset(1, 0), new Offset(1, 1), new Offset(1, 2), new Offset(1, 3),
+        new Offset(2, 0), new Offset(2, 1), new Offset(2, 2), new Offset(2, 3),
+        new Offset(3, 1), new Offset(3, 2));
+    // spotless:on
 
     SaplingLayout(Offset... offsets) {
         this.offsets = Collections.unmodifiableList(Arrays.asList(offsets));
@@ -35,7 +41,7 @@ public enum SaplingLayout {
             layouts,
             Comparator.comparingInt((SaplingLayout layout) -> layout.offsets.size())
                 .reversed());
-        LARGEST_FIRST = Collections.unmodifiableList(Arrays.asList(layouts));
+        LARGEST_FIRST = List.of(layouts);
     }
 
     public static List<SaplingLayout> largestFirst() {
