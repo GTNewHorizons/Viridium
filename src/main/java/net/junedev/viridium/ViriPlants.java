@@ -198,10 +198,10 @@ public final class ViriPlants {
     public static final PlantType<SmallTreeBlockSet> TREE_PRIVET = smallTree("tree_privet");
     public static final PlantType<SmallTreeBlockSet> TREE_RHODODENDRON = smallTree("tree_rhododendron");
     public static final PlantType<SmallTreeBlockSet> UGANDA_GREENHEART = smallTree("uganda_greenheart");
-    public static final PlantType<SmallTreeBlockSet> WEEPING_MAPOE = smallTreeFruit("weeping_mahoe");
+    public static final PlantType<SmallTreeBlockSet> WEEPING_MAPOU = smallTreeFruit("weeping_mapou");
     public static final PlantType<SmallTreeBlockSet> WENGE = smallTree("wenge");
     public static final PlantType<SmallTreeBlockSet> WHAUWHAUPAKU = smallTree("whauwhaupaku");
-    public static final PlantType<SmallTreeBlockSet> WHITEBEAM = smallTree("whitebeam");
+    public static final PlantType<SmallTreeBlockSet> WHITEBEAM = smallTreeFruit("whitebeam");
     public static final PlantType<SmallTreeBlockSet> WILD_APPLE = smallTreeFruit("wild_apple");
     public static final PlantType<SmallTreeBlockSet> WITCH_HAZEL = smallTree("witch_hazel");
     public static final PlantType<SmallTreeBlockSet> WISTERIA = smallTree("wisteria");
@@ -343,7 +343,9 @@ public final class ViriPlants {
     public static final PlantType<Block> ALOE_VERA = flower("aloe_vera");
     public static final PlantType<Block> ALSTROEMERIA = flower("alstroemeria");
     public static final PlantType<Block> ALUMROOT = flower("alumroot");
+    public static final PlantType<Block> AMAZON_ZEBRA_PLANT = flower("amazon_zebra_plant");
     public static final PlantType<Block> AMBRETTE = flower("ambrette");
+    public static final PlantType<Block> AMETHYST_BLADDERWORT = flower("amethyst_bladderwort");
     public static final PlantType<Block> ANISE_HYSSOP = flower("anise_hyssop");
     public static final PlantType<Block> ARGENTINE_SALTROOT = flower("argentine_saltroot");
     public static final PlantType<Block> ASIAN_BLEEDING_HEART = flower("asian_bleeding_heart");
@@ -363,6 +365,7 @@ public final class ViriPlants {
     public static final PlantType<Block> BLUE_GINGER = flower("blue_ginger");
     public static final PlantType<Block> BOG_ROSEMARY = flower("bog_rosemary");
     public static final PlantType<Block> BUTTERFLY_MILKWEED = flower("butterfly_milkweed");
+    public static final PlantType<Block> CALIFORNIA_POPPY = flower("california_poppy");
     public static final PlantType<Block> CAPE_SUNDEW = flower("cape_sundew");
     public static final PlantType<Block> CARNATION = flower("carnation");
     public static final PlantType<Block> CAROLINA_CRANESBILL = flower("carolina_cranesbill");
@@ -373,6 +376,7 @@ public final class ViriPlants {
     public static final PlantType<Block> CHECKERED_VANDA = flower("checkered_vanda");
     public static final PlantType<Block> CHOCOLATE_COSMOS = flower("chocolate_cosmos");
     public static final PlantType<Block> CHRYSANTHEMUM = flower("chrysanthemum");
+    public static final PlantType<Block> COMMON_DAISY = flower("common_daisy");
     public static final PlantType<Block> COMMON_PEONY = flower("common_peony");
     public static final PlantType<Block> COONTAIL = flower("coontail");
     public static final PlantType<Block> CORALBELLS = flower("coralbells");
@@ -384,8 +388,10 @@ public final class ViriPlants {
     public static final PlantType<Block> CREEPING_THISTLE = flower("creeping_thistle");
     public static final PlantType<Block> CUTLEAF_ANEMONE = flower("cutleaf_anemone");
     public static final PlantType<Block> DAHLIA = flower("dahlia");
+    public static final PlantType<Block> DUCKSALAD = flower("ducksalad");
     public static final PlantType<Block> DWARF_LARKSPUR = flower("dwarf_larkspur");
     public static final PlantType<Block> EDELWEISS = flower("edelweiss");
+    public static final PlantType<Block> FALSE_ORCHID = flower("false_orchid");
     public static final PlantType<Block> FALSE_RUE_ANEMONE = flower("false_rue_anemone");
     public static final PlantType<Block> FAWN_LILY = flower("fawn_lily");
     public static final PlantType<Block> FEVERFEW = flower("feverfew");
@@ -398,8 +404,10 @@ public final class ViriPlants {
     public static final PlantType<Block> GLADIOLUS_ITALICUS = flower("gladiolus_italicus");
     public static final PlantType<Block> GOLDEN_DWARF_HELICONIA = flower("golden_dwarf_heliconia");
     public static final PlantType<Block> GRAPE_HYACINTH = flower("grape_hyacinth");
+    public static final PlantType<Block> GREENSWORD = flower("greensword");
     public static final PlantType<Block> HEATHER = flower("heather");
     public static final PlantType<Block> HEDGEHOG_CONEFLOWER = flower("hedgehog_coneflower");
+    public static final PlantType<Block> HENBANE_BELL = flower("henbane_bell");
     public static final PlantType<Block> ICELAND_POPPY = flower("iceland_poppy");
     public static final PlantType<Block> JAPANESE_SPIREA = flower("japanese_spirea");
     public static final PlantType<Block> KAMCHATKA_CHOCOLATE_LILY = flower("kamchatka_chocolate_lily");
@@ -417,6 +425,7 @@ public final class ViriPlants {
     public static final PlantType<Block> MADDER = flower("madder");
     public static final PlantType<Block> MANDRAKE = flower("mandrake");
     public static final PlantType<Block> MARIGOLD = flower("marigold");
+    public static final PlantType<Block> MARSH_SAMPHIRE = flower("marsh_samphire");
     public static final PlantType<Block> MEADOW_BUTTERCUP = flower("meadow_buttercup");
     public static final PlantType<Block> MEADS_MILKWEED = flower("meads_milkweed");
     public static final PlantType<Block> MYCELIUM_LILY = flower("mycelium_lily");
@@ -431,6 +440,7 @@ public final class ViriPlants {
     public static final PlantType<Block> PETUNIA = flower("petunia");
     public static final PlantType<Block> PINK_ROCKROSE = flower("pink_rockrose");
     public static final PlantType<Block> POPPY_ANEMONE = flower("poppy_anemone");
+    public static final PlantType<Block> PORTUGUSE_SUNDEW = flower("portuguese_sundew");
     public static final PlantType<Block> PRICKLY_ELEPHANTS_FOOT = flower("prickly_elephants_foot");
     public static final PlantType<Block> PRIMROSE = flower("primrose");
     public static final PlantType<Block> PUA_MAKA_NUI = flower("pua_maka_nui");
@@ -498,6 +508,7 @@ public final class ViriPlants {
     public static final PlantType<Block> HATPINS = smallGrass("hatpins");
     public static final PlantType<Block> HATPINS_FLOWERING = smallGrass("hatpins_flowering");
     public static final PlantType<Block> KANGAROO_GRASS = smallGrass("kangaroo_grass");
+    public static final PlantType<Block> JUNEGRASS = smallGrass("junegrass");
     public static final PlantType<Block> LIRIOPE_FLOWERING = smallGrass("liriope_flowering");
     public static final PlantType<Block> LIRIOPE_GRASS = smallGrass("liriope_grass");
     public static final PlantType<Block> MANYSPIKE_FLATSEDGE = smallGrass("manyspike_flatsedge");
@@ -506,12 +517,15 @@ public final class ViriPlants {
     public static final PlantType<Block> NEEDLELEAF_SEDGE = smallGrass("needleleaf_sedge");
     public static final PlantType<Block> RADDIA_GRASS = smallGrass("raddia_grass");
     public static final PlantType<Block> RESURRECTION_PLANT = smallGrass("resurrection_plant");
+    public static final PlantType<Block> RUSSIAN_WILDRYE = smallGrass("russian_wildrye");
     public static final PlantType<Block> SALTWATER_EELGRASS = smallGrass("saltwater_eelgrass");
+    public static final PlantType<Block> SANDSPUR = smallGrass("sandspur");
     public static final PlantType<Block> SIBERIAN_SQUALL_FLOWERING = smallGrass("siberian_squall_flowering");
     public static final PlantType<Block> SIBERIAN_SQUALL_GRASS = smallGrass("siberian_squall_grass");
     public static final PlantType<Block> SPEARMINT = smallGrass("spearmint");
     public static final PlantType<Block> STRAWBERRY_SPIDERHEAD = smallGrass("strawberry_spiderhead");
     public static final PlantType<Block> SWAMP_CANEGRASS = smallGrass("swamp_canegrass");
+    public static final PlantType<Block> TAILGRASS = smallGrass("tailgrass");
 
     // ===== Ground Cover =====
     // clover_patch keeps its historical registry name "clover_patch_top".
@@ -524,7 +538,7 @@ public final class ViriPlants {
 
     // ===== Large Trees =====
     // Driftwood has no living tree, so it is plain wood placed in the original registration order.
-    public static final PlantType<LargeTreeBlockSet> AHUEHUETE = largeTreeCone("ahuehuete");
+    public static final PlantType<LargeTreeBlockSet> AHUEHUETE = largeTree("ahuehuete");
     public static final PlantType<LargeTreeBlockSet> AMARANTH = largeTree("amaranth");
     public static final PlantType<AmericanChestnutBlockSet> AMERICAN_CHESTNUT = largeTree(
         "american_chestnut",
@@ -559,7 +573,7 @@ public final class ViriPlants {
     public static final PlantType<LargeTreeBlockSet> COCOBOLO = largeTree("cocobolo");
     public static final PlantType<LargeTreeBlockSet> COCONUT_PALM = largeTreeFruit("coconut_palm");
     public static final PlantType<LargeTreeBlockSet> COOLIBAH = largeTree("coolibah");
-    public static final PlantType<LargeTreeBlockSet> CORK = largeTree("cork");
+    public static final PlantType<LargeTreeBlockSet> CORK = largeTreeAcorn("cork");
     public static final PlantType<LargeTreeBlockSet> DAHURIAN_LARCH = largeTreeCone("dahurian_larch");
     public static final PlantType<LargeTreeBlockSet> DATE_PALM = largeTreeFruit("date_palm");
     public static final PlantType<LargeTreeBlockSet> DAWN_REDWOOD = largeTreeCone("dawn_redwood");
@@ -576,9 +590,9 @@ public final class ViriPlants {
     public static final PlantType<LargeTreeBlockSet> GOMORTEGA = largeTree("gomortega");
     public static final PlantType<LargeTreeBlockSet> GRAND_FIR = largeTreeCone("grand_fir");
     public static final PlantType<LargeTreeBlockSet> HAWTHORN = largeTree("hawthorn");
-    public static final PlantType<LargeTreeBlockSet> ISICALABI = largeTree("isicalabi");
+    public static final PlantType<LargeTreeBlockSet> ISICALABI = largeTreeFruit("isicalabi");
     public static final PlantType<LargeTreeBlockSet> JACKFRUIT = largeTreeFruit("jackfruit");
-    public static final PlantType<LargeTreeBlockSet> JAMBOLAN = largeTree("jambolan");
+    public static final PlantType<LargeTreeBlockSet> JAMBOLAN = largeTreeFruit("jambolan");
     public static final PlantType<LargeTreeBlockSet> KANKAN = largeTree("kankan");
     public static final PlantType<LargeTreeBlockSet> KAPOK = largeTree("kapok");
     public static final PlantType<LargeTreeBlockSet> KAURI = largeTreeCone("kauri");
@@ -606,7 +620,7 @@ public final class ViriPlants {
     public static final PlantType<LargeTreeBlockSet> PAPER_BIRCH = largeTree("paper_birch");
     public static final PlantType<LargeTreeBlockSet> PEDUNCULATE_OAK = largeTreeAcorn("pedunculate_oak");
     public static final PlantType<LargeTreeBlockSet> PIMPLEBARK = largeTree("pimplebark");
-    public static final PlantType<LargeTreeBlockSet> PINK_IVORY = largeTree("pink_ivory");
+    public static final PlantType<LargeTreeBlockSet> PINK_IVORY = largeTreeFruit("pink_ivory");
     public static final PlantType<LargeTreeBlockSet> QUAKING_ASPEN = largeTree("quaking_aspen");
     public static final PlantType<LargeTreeBlockSet> QUINDIO_WAX_PALM = largeTree("quindio_wax_palm");
     public static final PlantType<LargeTreeBlockSet> RAINBOW_EUCALYPTUS = largeTree("rainbow_eucalyptus");
@@ -625,7 +639,7 @@ public final class ViriPlants {
     public static final PlantType<LargeTreeBlockSet> SITKA_SPRUCE = largeTreeCone("sitka_spruce");
     public static final PlantType<LargeTreeBlockSet> SOAPBARK = largeTree("soapbark");
     public static final PlantType<LargeTreeBlockSet> SOUTHERN_MAGNOLIA = largeTree("southern_magnolia");
-    public static final PlantType<LargeTreeBlockSet> STAR_PINE = largeTree("star_pine");
+    public static final PlantType<LargeTreeBlockSet> STAR_PINE = largeTreeCone("star_pine");
     public static final PlantType<LargeTreeBlockSet> SWEET_CHERRY = largeTree("sweet_cherry");
     public static final PlantType<LargeTreeBlockSet> SWEETGUM = largeTree("sweetgum");
     public static final PlantType<LargeTreeBlockSet> SWEETBAY_MAGNOLIA = largeTree("sweetbay_magnolia");
@@ -639,7 +653,7 @@ public final class ViriPlants {
     public static final PlantType<LargeTreeBlockSet> TURKISH_PINE = largeTreeCone("turkish_pine");
     public static final PlantType<LargeTreeBlockSet> UMBRELLA_TREE = largeTree("umbrella_tree");
     public static final PlantType<LargeTreeBlockSet> WALNUT = largeTreeNut("walnut");
-    public static final PlantType<LargeTreeBlockSet> WATERBOOM = largeTreeFruit("waterboom");
+    public static final PlantType<LargeTreeBlockSet> WATERBOOM = largeTree("waterboom");
     public static final PlantType<WeepingWillowBlockSet> WEEPING_WILLOW = largeTree(
         "weeping_willow",
         WeepingWillowBlockSet::new);
