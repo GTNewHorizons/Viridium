@@ -721,6 +721,148 @@ public final class ScientificNameRegistry {
         register("viridium:hummingbird_fuchsia", "Fuchsia magellanica");
 
         // G
+
+        register("viridium:yellow_star_of_bethlehem", "Gagea pratensis");
+        register("viridium:firewheel", "Gaillardia pulchella");
+        register("viridium:wandplant", "Galax urceolata");
+        register("viridium:agara", "Galbulmima belgraveana");
+        register("viridium:funeral_bell", "Galerina marginata");
+        register("viridium:baja_bush_snapdragon", "Gambela juncea");
+        register("viridium:lingzhi", "Ganoderma sichuanense");
+        register("viridium:reishi", "Ganoderma lucidum");
+        register("viridium:artists_conk", "Ganoderma applanatum");
+        register("viridium:heilala", "Garcinia sessilis");
+        register("viridium:tiare", "Gardenia taitensis");
+        register("viridium:silktassel", "Garrya elliptica");
+        register("viridium:chaura", "Gaultheria mucronata");
+        register("viridium:guyalone", "Geissoloma marginatum");
+        register("viridium:yellow_jessamine", "Gelsemium sempervirens");
+        register("viridium:trumpet_gentian", "Gentiana acaulis");
+        register("viridium:chanar", "Geoffroea deorticans");
+        register("viridium:cedar_cup", "Geopora sumneriana");
+        register("viridium:geranium", "Geranium robertianum");
+        register("viridium:carolina_cranesbill", "Geranium carolianum");
+        register("viridium:bigfoot", "Gerrardanthus macrorhizus");
+        register("viridium:guevin", "Gevuina avellana");
+        register("viridium:limbali", "Gilbertiodendron dewevrei");
+        register("viridium:ginkgo", "Ginkgo biloba");
+        register("viridium:italian_gladiolus", "Gladiolus italicus");
+        register("viridium:parrot_toadstool", "Gliophorus psittacinus");
+        register("viridium:blue_glowshroom", "Gliophorus cyanicolor");
+        register("viridium:flame_lily", "Gloriosa superba");
+        register("viridium:soybean", "Glycine soja");
+        register("viridium:melinjo", "Gnetum gnemon");
+        register("viridium:eru", "Gnetum africanum");
+        register("viridium:gomortega", "Gomortega keule");
+        register("viridium:buff_beech", "Gomphandra australiana");
+        register("viridium:rattlesnake_plantain", "Goodyera pubescens");
+        register("viridium:cotton", "Gossypium hirsutum");
+        register("viridium:goupie", "Goupia glabra");
+        register("viridium:snorkelwort", "Gratiola amphiana");
+        register("viridium:crossberry", "Grewia occidentalis");
+        register("viridium:puka", "Griselinia lucida");
+        register("viridium:sillyberry", "Grubbia rosmarinifolia");
+        register("viridium:lignum_vitae", "Guaiacum sanctum");
+        register("viridium:white_bosse", "Guarea cedrata");
+        register("viridium:sea_randia", "Guettarda cedrata");
+        register("viridium:noog", "Guizota abyssinica");
+        register("viridium:giant_rhubarb", "Gunnera_tictoria");
+        register("viridium:scarlet_star", "Guzmania lingulata");
+        register("viridium:chin_cactus", "Gymnocalycium mihanovica");
+        register("viridium:oak_fern", "Gymnocarpium dryopteris");
+        register("viridium:senegal_tea", "Gymnocoronis spilanthoides");
+        register("viridium:laughing_jim", "Gymnopilus junonius");
+        register("viridium:spikethorn_suffrutex", "Gymnosporia nemorosa");
+        register("viridium:false_brain_morel", "Gyromitra esculenta");
+
+        // H
+
+        register("viridium:blood_lily", "Haemanthus coccineus");
+        register("viridium:logwood", "Haematoxylum campechianum");
+        register("viridium:royal_hakea", "Hakea victoria");
+        register("viridium:silky_hakea", "Hakea sericea");
+        register("viridium:mountain_silverbell", "Halesia tetraptera");
+        register("viridium:monoao", "Halocarpu kirkii");
+        register("viridium:stromatolite", "Halococcus hamelinensis");
+        register("viridium:stargrass", "Halophila engelmanni");
+        register("viridium:argentine_saltroot", "Halophytum ameghinoi");
+        register("viridium:witch_hazel", "Hamamelis virginiana");
+        register("viridium:mangabeira", "Hancornia speciosa");
+        register("viridium:pink_lapacho", "Handroanthus impetiginosus");
+        register("viridium:araguaney", "Handroanthus chrysanthus");
+        register("viridium:bakong", "Hanguana malayana");
+        register("viridium:devils_claw", "Harpagophytum procumbens");
+        register("viridium:swati_haworthia", "Haworthiosis limifolia");
+        register("viridium:common_ivy", "Hedera helix");
+        register("viridium:kahili_ginger", "Hedychium gardneranum");
+        register("viridium:sun_pitcher", "Heliamphora chimntensis");
+        register("viridium:swamp_sunflower", "helianthus angustifolius");
+        register("viridium:sunflower", "Helianthus annuus");
+        register("viridium:patuju_flower", "Heliconia rostrata");
+        register("viridium:golden_dwarf_heliconia", "Heliconia aurantiaca");
+        register("viridium:black_hellebore", "Helleborus niger");
+        register("viridium:lenten_rose", "Helleborus orientalis");
+        register("viridium:kamraj", "Helminthostachys zeylanica");
+        register("viridium:white_saddle", "Helvella crispa");
+        register("viridium:slate_grey_saddle", "Helvella lacunosa");
+        register("viridium:japanese_helwingia", "Helwingia_japonica");
+        register("viridium:lemon_daylily", "Hemerocallis lilioasphodelus");
+        register("viridium:orange_daylily", "Hemerocallis fulva");
+        register("viridium:amate", "Heptapleurum actinophyllum");
+        register("viridium:bearded_tooth", "Hericium erinaceus");
+        register("viridium:lantern_tree", "Hernandia nymphaeifolia");
+        register("viridium:monterey_cypress", "Hesperocyparis macrocarpa");
+        register("viridium:needle_and_thread_grass", "Hesperostipa_comata");
+        register("viridium:chapparal_yucca", "Hesperoyucca whipplei");
+        register("viridium:ducksalad", "Heteranthera limosa");
+        register("viridium:pili", "Heteropogon contortus");
+        register("viridium:alumroot", "Heuchera elegans");
+        register("viridium:coralbells", "Heuchera sanguinea");
+        register("viridium:rubber", "Hevea brasiliensis");
+        register("viridium:climbing_guinea_flower", "Hibbertia scandens");
+        register("viridium:mao_hau_hele", "Hibiscus brackenridgei");
+        register("viridium:koki_o_ono", "Hibiscus kokio");
+        register("viridium:althea", "Hibiscus syriacus");
+        register("viridium:sea_hibiscus", "Hibiscus tilaceus");
+        register("viridium:koki_o_ula", "Hibiscus clayi");
+        register("viridium:akiohala", "Hibiscus furcellatus");
+        register("viridium:koki_o_ke_oke_o", "Hibiscus amottianus");
+        register("viridium:blue_mahoe", "Hibiscus elatus");
+        register("viridium:koki_o_kea", "Hibiscus waimeae");
+        register("viridium:pua_maka_nui", "Hillebrandia sandwicensis");
+        register("viridium:manchineel", "Hippomane manchinella");
+        register("viridium:madhavi", "Hiptage benghalensis");
+        register("viridium:barley", "Hordeum vulgare");
+        register("viridium:neptunes_necklace", "Hormosira banksii");
+        register("viridium:ramtamul", "Hosfieldia kingii");
+        register("viridium:scented_hosta", "Hosta plantaginea");
+        register("viridium:azure_bluet", "Houstonia caerulea");
+        register("viridium:wax_plant", "Hoya carnosa");
+        register("viridium:hops", "Humulus lupulus");
+        register("viridium:bluebell", "Hyacinthoides non-scripta");
+        register("viridium:bleeding_tooth_fungus", "Hydnellum peckii");
+        register("viridium:mealy_tooth", "Hydnellum ferrugineum");
+        register("viridium:sweet_tooth", "Hydnum repandum");
+        register("viridium:oakleaf_hydrangea", "Hydrangea quercifolia");
+        register("viridium:silverleaf_hydrangea", "Hydrangea radiata");
+        register("viridium:wild_hydrangea", "Hydrangea arborescens");
+        register("viridium:rough_leaved_hydrangea", "Hydrangea aspera");
+        register("viridium:spongeplant", "Hydrocharis spongia");
+        register("viridium:marshpennywort", "Hydrocotyle ranunculoides");
+        register("viridium:blue_waterleaf", "Hydrolea ovata");
+        register("viridium:hairy_waterleaf", "Hydrophyllum macrophyllum");
+        register("viridium:witchs_hat", "Hygrocybe conia");
+        register("viridium:appalachian_waxy_cap", "Hygrocybe appalachianensis");
+        register("viridium:jatoba", "Hymenaea courbaril");
+        register("viridium:tunbridge_filmy_fern", "Hymenophyllum tunbrigense");
+        register("viridium:peterwort", "Hypericum tetrapterum");
+        register("viridium:kuritake", "Hypholoma lateritium");
+        register("viridium:african_star_grass", "Hypoxis hemerocallis");
+        register("viridium:rushy_hypoxis", "Hypoxis juncea");
+
+        // I
+
+
     }
 
     private static void register(String id, String name) {
